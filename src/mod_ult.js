@@ -4,6 +4,7 @@ motto:["스피릿 오브 더 게임","경쟁하되 공정하게"],
 html:`
 <div class="modebar op">
   <label class="sw" style="--sc:var(--ok)"><input type="checkbox" id="uBingo"><span class="knob"></span>빙고 모드</label>
+  <label class="sw" style="--sc:var(--amber)"><input type="checkbox" id="uQuick"><span class="knob"></span>빠른 득점 (이름 없이 점수만)</label>
   <span class="hint" id="uHint"></span>
 </div>
 <div class="board">
@@ -66,7 +67,7 @@ html:`
         <div><div class="nh"><span id="unl0">홍팀 명단</span><button class="small" type="button" data-ushuf="0">빙고 칸 섞기</button></div><textarea id="uros0" aria-label="홍팀 명단"></textarea></div>
         <div><div class="nh"><span id="unl1">청팀 명단</span><button class="small" type="button" data-ushuf="1">빙고 칸 섞기</button></div><textarea id="uros1" aria-label="청팀 명단"></textarea></div>
       </div>
-      <div class="keys">득점을 누르면 엔드존에서 받은 사람(득점)과 던져 준 사람(어시스트)을 차례로 고릅니다. 득점한 팀이 다음 점수를 시작할 때 풀(수비 시작)을 합니다.<br>
+      <div class="keys">득점을 누르면 엔드존에서 받은 사람(득점)과 던져 준 사람(어시스트)을 차례로 고릅니다. 위쪽 '빠른 득점'을 켜면 고르지 않고 점수만 올라가요. 득점한 팀이 다음 점수를 시작할 때 풀(수비 시작)을 합니다.<br>
         승리 점수의 절반에 먼저 도달하면 하프타임을 알려 줍니다. 명단은 한 줄에 한 명, 팀당 최대 15명이고 처음 이름은 예시예요.<br>
         <kbd>Space</kbd> 시계 시작/정지 · <kbd>Z</kbd> 되돌리기 · <kbd>Esc</kbd> 득점 고르기 취소</div>
       <div><button class="danger" id="uNew" type="button">새 경기</button></div>
@@ -103,7 +104,7 @@ function check(T,pi,fresh){
   if(ci<0)return;
   T.hits[ci]++;fresh.push(ci);
 }
-function goal(t,sc,as){
+function goal(t,sc,as,q){
   if(S.over)return;snap();
   const T=S.teams[t],before=lines(T),fr=[];
   T.goals++;
@@ -112,7 +113,7 @@ function goal(t,sc,as){
   let nl=0;
   if(S.cfg.bingo){LINES.forEach((L,i)=>{if(!T.lines.includes(i)&&L.every(c=>T.hits[c]>0)){T.lines.push(i);nl++;}});}
   S.pull=t;
-  S.log.unshift({t,sc:sc>=0?nm(t,sc):null,as:as>=0?nm(t,as):null,nl,sc2:[score(0),score(1)]});if(S.log.length>80)S.log.pop();
+  S.log.unshift({t,sc:sc>=0?nm(t,sc):null,as:as>=0?nm(t,as):null,nl,q:!!q,sc2:[score(0),score(1)]});if(S.log.length>80)S.log.pop();
   freshCells={t,cells:fr};gp=null;
   save();draw();K.bump($("uscore"+t));K.fx.play("disc",$("uscore"+t),{from:$("uscore"+(1-t))});
   if(nl){K.snd.fanfare();K.toast(T.name+" 빙고 "+nl+"줄! 보너스 +"+nl*S.cfg.bonus+"점","bingo",3200);}
@@ -143,7 +144,7 @@ function makeRec(){
   const T=S.teams,d=[];
   if(S.cfg.bingo)T.forEach(x=>{if(lines(x))d.push(x.name+" 빙고 "+lines(x)+"줄 +"+lines(x)*S.cfg.bonus);});
   [0,1].forEach(t=>{const v=S.spirit[t];if(v.some(x=>x!=null))d.push(T[t].name+" 스피릿 점수(상대가 준 점수) "+v.reduce((a,b)=>a+(b||0),0)+"/20");});
-  S.log.slice().reverse().forEach(l=>d.push(T[l.t].name+" 득점 "+(l.sc||"이름 없이")+(l.as?" ← "+l.as:"")+" ("+l.sc2.join(":")+")"));
+  S.log.slice().reverse().forEach(l=>d.push(T[l.t].name+" 득점"+(l.q?"":" "+(l.sc||"이름 없이")+(l.as?" ← "+l.as:""))+" ("+l.sc2.join(":")+")"));
   return{id:S.mid,sport:"ult",sportName:"얼티밋",at:Date.now(),done:!!S.over,
     teams:T.map((x,i)=>({name:x.name,score:score(i)})),winner:S.over?(S.over.w<0?"무승부":T[S.over.w].name):null,
     summary:score(0)+" : "+score(1),details:d,
@@ -171,7 +172,8 @@ function drawClock(){
 function draw(){
   const C=S.cfg,T=S.teams;
   $("uBingo").checked=C.bingo;
-  $("uHint").textContent=C.bingo?"득점하거나 어시스트한 학생의 칸이 체크되고, 한 줄 완성마다 +"+C.bonus+"점":"";
+  $("uQuick").checked=!!C.quick;
+  $("uHint").textContent=C.quick?(C.bingo?"빠른 득점: 득점 버튼만 누르면 점수가 올라가요. 빙고 칸은 직접 눌러 체크하세요.":"빠른 득점: 득점 버튼만 누르면 점수가 올라가요."):C.bingo?"득점하거나 어시스트한 학생의 칸이 체크되고, 한 줄 완성마다 +"+C.bonus+"점":"";
   $("ubingos").hidden=!C.bingo;$("ubfoot").hidden=!C.bingo;
   $("ubfoot").textContent="빙고판의 이름을 눌러도 칸을 체크하거나 해제할 수 있어요. 패스로 연결된 득점이 많을수록 빙고가 빨리 완성됩니다.";
   const lead=Math.max(score(0),score(1));
@@ -189,7 +191,7 @@ function draw(){
       const fr=freshCells&&freshCells.t===t?freshCells.cells:[];
       $("ug"+t).innerHTML=x.cells.map((ri,c)=>"<button type=\"button\" class=\"cell"+(x.hits[c]?" hit":"")+(inL.has(c)?" line":"")+(fr.includes(c)?" fresh":"")+"\" data-ucell=\""+c+"\" data-t=\""+t+"\"><span>"+esc(nm(t,ri))+"</span><span class=\"cnt\">"+(x.hits[c]?"×"+x.hits[c]:"")+"</span></button>").join("");
     }
-    let h="<div class=\"prow ur head\"><span>이름</span><span style=\"text-align:center\">득점</span><span style=\"text-align:center\">어시</span><span style=\"text-align:center\">D</span><span class=\"op\"></span></div>";
+    let h="<div class=\"prow ur head\"><span>이름</span><span style=\"text-align:center\">득점</span><span style=\"text-align:center\">어시</span><span style=\"text-align:center\">D</span><span class=\"btns op\" aria-hidden=\"true\" style=\"visibility:hidden\"><button class=\"b1\" type=\"button\" tabindex=\"-1\">D +1</button></span></div>";
     for(let i=0;i<n;i++)h+="<div class=\"prow ur\"><span class=\"pn\">"+esc(x.roster[i])+"</span>"+K.fixN(x.g[i],"teams."+t+".g."+i+"|teams."+t+".goals",x.roster[i]+" · 득점(팀 점수도 함께)")+K.fixN(x.a[i],"teams."+t+".a."+i,x.roster[i]+" · 어시스트")+K.fixN(x.d[i],"teams."+t+".d."+i,x.roster[i]+" · 수비(D)","fl")+"<span class=\"btns op\"><button class=\"b1\" type=\"button\" data-ud=\""+i+"\" data-t=\""+t+"\" title=\"상대 패스를 쳐내거나 가로챔\">D +1</button></span></div>";
     $("ur"+t).innerHTML=h;
     K.setVal("uros"+t,x.roster.join("\n"));
@@ -202,7 +204,7 @@ function draw(){
       SPC.map((c,ci)=>"<div class=\"sprow\"><span>"+c+"</span><span class=\"spbtns\">"+[0,1,2,3,4].map(s=>"<button type=\"button\" class=\"spb"+(v[ci]===s?" on":"")+"\" data-sp=\""+t+"\" data-ci=\""+ci+"\" data-s=\""+s+"\">"+s+"</button>").join("")+"</span></div>").join("")+
       (done?"<div class=\"spdone\">평가 완료 · 평균 "+(tot/5).toFixed(1)+"점</div>":"")+"</div>";
   }).join("");
-  $("ulog").innerHTML=S.log.length?S.log.slice(0,12).map(l=>"<li><span class=\"p\" style=\"--c:"+TCOL[l.t]+"\">"+l.sc2.join(":")+"</span><span>"+esc(T[l.t].name)+" 득점 <b>"+esc(l.sc||"이름 없이")+"</b>"+(l.as?" <span class=\"x\">← "+esc(l.as)+" 어시스트</span>":" <span class=\"x\">· 어시스트 없음</span>")+(l.nl?" <span class=\"bg\">빙고 "+l.nl+"줄</span>":"")+"</span></li>").join(""):"<li class=\"empty\">아직 득점이 없습니다. 팀의 득점 버튼을 누르고 득점한 사람과 어시스트한 사람을 고르세요.</li>";
+  $("ulog").innerHTML=S.log.length?S.log.slice(0,12).map(l=>"<li><span class=\"p\" style=\"--c:"+TCOL[l.t]+"\">"+l.sc2.join(":")+"</span><span>"+esc(T[l.t].name)+(l.q?" 득점":" 득점 <b>"+esc(l.sc||"이름 없이")+"</b>"+(l.as?" <span class=\"x\">← "+esc(l.as)+" 어시스트</span>":" <span class=\"x\">· 어시스트 없음</span>"))+(l.nl?" <span class=\"bg\">빙고 "+l.nl+"줄</span>":"")+"</span></li>").join(""):"<li class=\"empty\">아직 득점이 없습니다. 팀의 득점 버튼을 누르고 득점한 사람과 어시스트한 사람을 고르세요.</li>";
   $("uUndo").disabled=!undoStack.length;
   K.setVal("ucTo",C.to);$("ucTimer").checked=C.timer;K.setVal("ucMin",C.min);K.setVal("ucBonus",C.bonus);$("ucAst").checked=C.ast;
   drawPick();drawClock();
@@ -214,11 +216,12 @@ $("uGo").onclick=()=>{S.running?stop():start();};
 $("uUndo").onclick=undo;
 $("uPull").onclick=()=>{snap();S.pull=1-S.pull;save();draw();};
 $("uBingo").onchange=e=>{S.cfg.bingo=e.target.checked;save();draw();};
+$("uQuick").onchange=e=>{S.cfg.quick=e.target.checked;gp=null;save();draw();K.toast(S.cfg.quick?"빠른 득점: 득점 버튼만 누르면 바로 점수가 올라가요":"득점할 때 득점자와 어시스트를 고릅니다","",2000);};
 K.bindTime(R,()=>S.clock,(k,v)=>{S.clock=Math.max(0,Math.min(5999000,v));save();drawClock();},{full:()=>S.cfg.min*60000,stop:()=>stop()});
 K.arm($("uNew"),"새 경기",()=>{S=fresh(S.cfg,S.teams.map(x=>({name:x.name,roster:x.roster})));undoStack=[];gp=null;K.closeModal();save();draw();K.toast("새 경기 준비 완료 (팀 이름·명단 유지)","",1800);});
 R.addEventListener("click",e=>{
   let b;
-  if(b=e.target.closest("[data-ugoal]")){if(S.over)return;gp={t:+b.dataset.ugoal,step:1,sc:-1};drawPick();$("gpick").scrollIntoView({block:"nearest",behavior:"smooth"});return;}
+  if(b=e.target.closest("[data-ugoal]")){if(S.over)return;if(S.cfg.quick){gp=null;goal(+b.dataset.ugoal,-1,-1,true);return;}gp={t:+b.dataset.ugoal,step:1,sc:-1};drawPick();$("gpick").scrollIntoView({block:"nearest",behavior:"smooth"});return;}
   if(b=e.target.closest("[data-gsc]")){gp.sc=+b.dataset.gsc;gp.step=2;drawPick();return;}
   if(b=e.target.closest("[data-gas]")){const g=gp;goal(g.t,g.sc,+b.dataset.gas);return;}
   if(b=e.target.closest("[data-gback]")){gp.step=1;drawPick();return;}

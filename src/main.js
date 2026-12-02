@@ -377,5 +377,28 @@ try{const m=localStorage.getItem("pe-bk-msg");if(m){localStorage.removeItem("pe-
 K.rec.init();
 const start=location.hash.slice(1);
 if(start&&(MODS[start]||ALIAS[start]))open(start,true);else home();
+/* 선수 명단 열 제목 맞추기: 각 줄이 따로 그리드라 마지막 버튼 칸(auto) 너비가 제목 줄과 달라 열이 밀린다.
+   제목 줄 마지막 칸 너비를 바로 아래 줄의 버튼 칸 너비에 맞춘다(버튼이 같은 줄에 있을 때만). */
+(()=>{
+  let tm=0;
+  function align(){
+    tm=0;
+    $("stage").querySelectorAll(".prow.head").forEach(h=>{
+      const r=h.nextElementSibling,hl=h.lastElementChild;
+      if(!r||!hl||!r.classList.contains("prow")||r.children.length!==h.children.length)return;
+      const rl=r.lastElementChild,rf=r.firstElementChild;
+      hl.style.minWidth="";
+      if(!rl.getClientRects().length||!hl.getClientRects().length)return;
+      const a=rl.getBoundingClientRect(),f=rf.getBoundingClientRect();
+      if(Math.abs(a.top-f.top)>a.height)return;
+      const w=Math.ceil(a.width);
+      if(hl.getBoundingClientRect().width<w-0.5)hl.style.minWidth=w+"px";
+    });
+  }
+  const go=()=>{if(!tm)tm=setTimeout(align,60);};
+  new MutationObserver(go).observe($("stage"),{childList:true,subtree:true});
+  addEventListener("resize",go);
+  document.body&&new MutationObserver(go).observe(document.body,{attributes:true,attributeFilter:["class"]});
+})();
 requestAnimationFrame(loop);
 })();

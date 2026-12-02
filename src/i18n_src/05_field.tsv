@@ -314,7 +314,7 @@ D존에서 수비가 잡음	Caught in the D zone
 스피릿 점수 · 경기가 끝나면 서로의 팀을 평가해요 (항목마다 0~4점)	Spirit score · rate each other's team after the game (0–4 per category)
 경기 시간 제한(타임 캡)	Time cap
 어시스트한 사람 칸도 체크	Check the assister's cell too
-득점을 누르면 엔드존에서 받은 사람(득점)과 던져 준 사람(어시스트)을 차례로 고릅니다. 득점한 팀이 다음 점수를 시작할 때 풀(수비 시작)을 합니다.	Tap a goal, then pick the catcher in the end zone (goal) and the thrower (assist). The team that scored pulls to start the next point (on defense).
+득점을 누르면 엔드존에서 받은 사람(득점)과 던져 준 사람(어시스트)을 차례로 고릅니다. 위쪽 '빠른 득점'을 켜면 고르지 않고 점수만 올라가요. 득점한 팀이 다음 점수를 시작할 때 풀(수비 시작)을 합니다.	Tap a goal, then pick the catcher in the end zone (goal) and the thrower (assist). Turn on 'Quick scoring' at the top to add points without picking names. The team that scored pulls to start the next point (on defense).
 승리 점수의 절반에 먼저 도달하면 하프타임을 알려 줍니다. 명단은 한 줄에 한 명, 팀당 최대 15명이고 처음 이름은 예시예요.	Halftime is called when a team first reaches half the winning score. One player per line, up to 15 per team; the first names are examples.
 되돌리기 ·	undo ·
 득점 고르기 취소	cancel goal pick
@@ -391,3 +391,9 @@ D존에서 수비가 잡음	Caught in the D zone
 개 조	heats
 다른 조 학생이에요. 위에서 조를 바꾸세요	in another heat. Switch heats above
 기록하기	Record
+빠른 득점 (이름 없이 점수만)	Quick scoring (points only, no names)
+빠른 득점: 득점 버튼만 누르면 점수가 올라가요. 빙고 칸은 직접 눌러 체크하세요.	Quick scoring: just tap Score to add a point. Tap bingo cells yourself to mark them.
+빠른 득점: 득점 버튼만 누르면 점수가 올라가요.	Quick scoring: just tap Score to add a point.
+빠른 득점: 득점 버튼만 누르면 바로 점수가 올라가요	Quick scoring: tap Score and the point is added right away
+득점할 때 득점자와 어시스트를 고릅니다	Pick the scorer and the assist when a point is scored
+위쪽 '빠른 득점'을 켜면 고르지 않고 점수만 올라가요.	Turn on 'Quick scoring' at the top to add points without picking names.
