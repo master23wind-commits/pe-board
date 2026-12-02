@@ -145,6 +145,7 @@ K.fx=(()=>{
   return{
     on,set(v){K.save("pe-fx",!!v);},
     play(kind,el,o){
+      try{if(K.tipAuto)K.tipAuto(kind);}catch(e){}
       if(!el||!on()||reduce()||!P[kind])return;
       o=o||{};o.color=o.color||colorOf(el);
       try{P[kind](el,o);}catch(e){}

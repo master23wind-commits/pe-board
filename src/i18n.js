@@ -22,7 +22,7 @@ try{(K.QB||[]).forEach(r=>r.slice(3).forEach(addC));}catch(e){}
 const PROTECT=[];
 try{(K.PLAN_LIB||[]).forEach(c=>{addC(c.n);addC(c.s);(c.how||[]).forEach(addC);addC(c.g);(c.say||[]).forEach(x=>{addC(x);addC("“"+x+"”");});addC(c.e);addC(c.h);addC(c.safe);(c.ax||[]).forEach(addC);if(c.n&&c.n.length>2)PROTECT.push(c.n);});}catch(e){}
 try{(K.PLAN_RECIPES||[]).forEach(r=>(r.ax||[]).forEach(addC));}catch(e){}
-try{[K.BD_TIPS,K.VB_TIPS,K.TT_TIPS].forEach(a=>(a||[]).forEach(r=>addC(Array.isArray(r)?r[r.length-1]:r)));}catch(e){}
+try{[K.BD_TIPS,K.VB_TIPS,K.TT_TIPS].concat(Object.values(K.SPORT_TIPS||{})).forEach(a=>(a||[]).forEach(r=>addC(Array.isArray(r)?r[r.length-1]:r)));}catch(e){}
 const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
 const PRE=PROTECT.length?new RegExp(PROTECT.sort((a,b)=>b.length-a.length).map(esc).join("|"),"g"):null;
 /* 기본 팀 이름은 맨 먼저 (홍팀 반칙 → Red fouls) */

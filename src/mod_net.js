@@ -386,6 +386,6 @@ MODS.tt=makeNet({id:"tt",kind:"tt",tips:"TT_TIPS",team:{slots:["S","S","D","S","
 MODS.bd=makeNet({id:"bd",kind:"bd",tips:"BD_TIPS",team:{slots:["S","D","S"],maxS:1},name:"배드민턴",sub:"21점 랠리포인트 · 서비스 코트 표시",color:"var(--c-bd)",
   ptsOpts:[21,15,11],gameOpts:[1,3],defGames:3,defNames:["홍팀","청팀"],
   help:"랠리를 이긴 쪽이 점수와 서브를 가져갑니다. 서버 점수가 짝수면 오른쪽, 홀수면 왼쪽 서비스 코트에서 서브합니다. 20:20부터는 2점 차, 29:29면 30점을 먼저 낸 쪽이 이깁니다(21점 기준). 마지막 게임은 11점에서 코트를 바꿉니다."});
-MODS.pb=makeNet({id:"pb",kind:"pb",name:"피클볼",sub:"11점 · 사이드아웃 스코어링 · 점수 콜",color:"var(--c-pb)",
+MODS.pb=makeNet({id:"pb",kind:"pb",tips:"PB_TIPS",name:"피클볼",sub:"11점 · 사이드아웃 스코어링 · 점수 콜",color:"var(--c-pb)",
   ptsOpts:[11,15,21],gameOpts:[1,3],defGames:3,defNames:["홍팀","청팀"],
   help:"서브팀만 점수를 얻습니다. 복식은 한 팀에 서버가 2명이라, 1번 서버가 랠리를 지면 2번 서버로, 2번 서버까지 지면 상대 팀으로 서브가 넘어갑니다(사이드 아웃). 경기 첫 서브는 2번 서버부터라 0-0-2로 시작합니다. 점수 콜은 '서브팀 점수 - 리시브팀 점수 - 서버 번호' 순서로 크게 외치세요."});

@@ -81,7 +81,7 @@ button.sport:hover{border-color:var(--sc)}
 .rec .rbt{display:flex;gap:6px}
 .recempty{color:var(--muted);font-size:.88rem;line-height:1.7;padding:6px 0}
 @media (max-width:700px){.rec{grid-template-columns:1fr auto}.rec .mt,.rec details{grid-column:1 / -1}.rec .dt{grid-column:1}.rec .sp{grid-column:2;justify-self:end}.rec .rbt{grid-column:1 / -1}}
-.home-fx{display:flex;justify-content:center;font-size:.85rem;color:var(--muted)}
+.home-fx{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:.85rem;color:var(--muted)}
 .home-credit{font-size:.8rem;color:var(--muted);text-align:center;padding:4px 0 10px}.home-credit a{color:var(--c-qz)}
 .home-foot{font-size:.8rem;color:var(--muted);line-height:1.7}
 
@@ -1102,6 +1102,8 @@ body.view .fixn{cursor:default;text-decoration:none;background:none}
 /* 배드민턴 한마디 · 단체전 */
 .bdtip{--tipc:var(--c-bd);margin-top:6px;max-width:30rem;width:100%;border:1px solid color-mix(in srgb,var(--tipc) 55%,var(--line));background:color-mix(in srgb,var(--tipc) 9%,transparent);border-radius:12px;padding:8px 12px;text-align:center;display:flex;flex-direction:column;gap:3px;align-items:center}
 .bdtip[hidden]{display:none}
+.sptip-wrap{display:flex;justify-content:center;margin:2px 0 12px}
+.sptip-wrap:has(.bdtip[hidden]){display:none}
 .bdtip.on{animation:bdtipIn .5s ease-out}
 @keyframes bdtipIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .bdtip .c{font-size:.7rem;font-weight:700;letter-spacing:.05em;padding:1px 8px;border-radius:99px;background:var(--tipc);color:#1a0610}
@@ -1267,7 +1269,7 @@ body.view .fixn{cursor:default;text-decoration:none;background:none}
       </div>
     </section>
     <div class="home-foot">경기 전에 오른쪽 위 <b>소리 켜기</b>를 한 번 눌러 두세요. 관람 모드는 조작 버튼을 숨기고 숫자를 크게 키워 TV나 프로젝터에 띄우기 좋게 바꿉니다.</div>
-    <div class="home-fx"><label class="sw" style="--sc:var(--amber)"><input type="checkbox" id="fxToggle"><span class="knob"></span>득점 효과 (종목마다 짧은 애니메이션)</label></div>
+    <div class="home-fx"><label class="sw" style="--sc:var(--amber)"><input type="checkbox" id="fxToggle"><span class="knob"></span>득점 효과 (종목마다 짧은 애니메이션)</label><label class="sw" style="--sc:#4ade80"><input type="checkbox" id="tipToggle"><span class="knob"></span>득점 한마디 (득점할 때마다 그 종목의 기술·전술·규칙·역사·문화)</label></div>
     <div class="home-credit">만든 사람 · 체육교사 이태성 <a href="https://www.instagram.com/taesung23/" target="_blank" rel="noopener">@taesung23</a> · 수업에 자유롭게 쓰세요. 고칠 점과 아이디어는 위 <b>의견 보내기</b>로!</div>
   </main>
 

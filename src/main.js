@@ -134,6 +134,7 @@ function open(id,fromHash){
   K.setBrand(m.name,m.sub);
   curId=id;
   try{cur=m.init({root:st.firstElementChild,store:storeRec},opts)||{};}catch(err){console.error(err);cur={};K.toast("점수판을 여는 중 문제가 생겼습니다. 새로고침 후 다시 시도해 주세요","bad",4000);}
+  try{K.tipMount(st.firstElementChild,id,m.color);}catch(e){}
   $("recBtn").hidden=!(cur&&cur.record);
   K.save("pe-last",id);
   if(!fromHash){try{if(location.hash!=="#"+id)location.hash=id;}catch(e){}}
@@ -325,6 +326,8 @@ async function fbSend(ch){
 
 K.go=id=>open(id);
 $("fxToggle").checked=K.fx.on();
+$("tipToggle").checked=K.tipsOn();
+$("tipToggle").onchange=e=>{K.save("pe-tips",!!e.target.checked);K.toast(e.target.checked?"득점 한마디를 켰어요":"득점 한마디를 껐어요","",1400);};
 $("fxToggle").onchange=e=>{K.fx.set(e.target.checked);K.toast(e.target.checked?"득점 효과를 켰어요":"득점 효과를 껐어요","",1400);};
 /* ----- 백업 ----- */
 const BK_SKIP=new Set(["pe-records","pe-fb-draft","pe-fixhint","pe-bk-msg"]);
