@@ -1,7 +1,7 @@
 // 원본 src의 한국어 화면 글자를 조각으로 뽑는다 (내용 은행 파일은 제외)
 const fs=require("fs"),path=require("path"),acorn=require("acorn"),walk=require("acorn-walk");
 const SRC="/home/claude/pe-board/src";
-const SKIP=new Set(["all.js","quiz_bank.js","quiz_bank_ext.js","plan_lib.js","bd_tips.js","vb_tips.js","tt_tips.js"]);
+const SKIP=new Set(["all.js","quiz_bank.js","quiz_bank_ext.js","plan_lib.js","bd_tips.js","vb_tips.js","tt_tips.js","sport_tips.js","venue.js"]);
 const H=/[가-힣]/;
 const out=new Map();
 const NAMES=new Set(["김민준","이서연","박도윤","최하은","정시우","강지유","조예준","윤수아","장하준","임채원","임서준","한지민","오주원","서윤서","신건우","권다은","황현우","안채원","송지호","배유나"]);

@@ -22,6 +22,8 @@ const ICON={
   ff:'<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="18" cy="20" rx="13" ry="8" transform="rotate(-30 18 20)" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M14 22l8-5M15 19l2 2M18 17l2 2M20 15l2 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M31 24v12M31 24l6 3-6 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>',
   bc:'<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="26" r="4" fill="currentColor"/><circle cx="10" cy="20" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="30" cy="16" r="6" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="26" cy="31" r="5" fill="none" stroke="currentColor" stroke-width="2.2"/></svg>',
   hb:'<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 34V10h20v24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M8 14h12M8 19h12M8 24h12M8 29h12M10 10v24M14 10v24M18 10v24" stroke="currentColor" stroke-width="1" opacity=".55"/><circle cx="30" cy="15" r="7" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M24.5 11.5c3 2 8 2 11 0M24 18c3.5-1.5 8.5-1.5 12 0M30 8v14" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>',
+  st:'<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 4l9 24c.8 2.4 3 3.6 5.4 3.2l4.6-.8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 4l-6 16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".55"/><circle cx="12" cy="33" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="11" cy="32" r=".9" fill="currentColor"/><circle cx="13.5" cy="34" r=".9" fill="currentColor"/></svg>',
+  jg:'<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 28h34" stroke="currentColor" stroke-width="2" opacity=".55"/><path d="M20 18v10" stroke="currentColor" stroke-width="2.4"/><path d="M14 22h12M14 25h12" stroke="currentColor" stroke-width="1" opacity=".5"/><circle cx="27" cy="10" r="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M22 10h10M27 5c2 3 2 7 0 10" stroke="currentColor" stroke-width="1.2" fill="none"/><path d="M6 36l5-7 4 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   ih:'<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M9 3l10 26c1 2.5 3 3.5 5.5 3.5H33" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M31 3L21 29" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" opacity=".55"/><ellipse cx="14" cy="34" rx="5.5" ry="2.4" fill="currentColor"/></svg>',
   pl:'<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="6" width="34" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M20 6v28" stroke="currentColor" stroke-width="1.2" opacity=".5"/><circle cx="20" cy="20" r="4" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/><path d="M8 12l4 4M12 12l-4 4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="29" cy="26" r="3" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 22c4 6 9 7 13 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2"/><path d="M23.5 25.5l2 1.6-.6-2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>',
   dg:'<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="24" cy="18" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M4 26h8M2 32h10M6 20h6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>'
@@ -37,6 +39,9 @@ const CARDS=[
   {k:"fs",col:"var(--c-fs)",open:"futsal",name:"풋살",rule:"5대5 · 전·후반 20분(조절 가능). 득점자 기록, 하프마다 팀 반칙 누적(6번째부터 10m 프리킥 알림), 팀당 타임아웃 1번, 승부차기, 빙고 모드.",chips:["팀 반칙 누적","타임아웃","빙고"]},
   {k:"hb",col:"var(--c-hb)",open:"handball",name:"핸드볼",rule:"7명 · 전·후반(시간 조절). 득점자와 슛 성공률, 7m 던지기, 골키퍼 선방률. 경고→2분 퇴장→실격 단계 징계와 퇴장 선수별 2분 타이머, 타임아웃 규칙, 연장·7m 승부던지기, 빙고 모드.",chips:["2분 퇴장 타이머","7m 던지기","빙고"]},
   {k:"ih",col:"var(--c-ih)",open:"hockey",name:"아이스하키",rule:"5대5 정식(IIHF 20분 × 3피리어드, 스톱 타임)과 3대3(IIHF 3x3 얼티밋 하키 12분 × 2하프 · 3ICE 8분 × 2하프, 런닝 타임). 반칙 박스 타이머와 파워플레이, 골·도움·유효 슛, 3대3 연장과 슛아웃, 3대3 페널티 샷·프리존 골까지.",chips:["5대5 · 3대3","반칙 타이머","파워플레이","슛아웃"]},
+  {k:"st",col:"var(--c-st)",name:"필드하키·플로어볼",rule:"한 카테고리에서 모드를 골라요. 필드하키(FIH 11명 · 15분 × 4쿼터 · 그린·옐로·레드 카드 · 페널티 코너·스트로크 · 슛아웃)와 플로어볼(IFF 6명 · 20분 × 3피리어드 · 2분·5분·10분 페널티 타이머 · 타임아웃 · 연장 → 페널티 샷).",
+    subs:[["stickfh","필드하키","카드 타이머 · 페널티 코너"],["stickfb","플로어볼","벤치 페널티 · 파워플레이"]]},
+  {k:"jg",col:"var(--c-jg)",open:"jokgu",name:"족구",rule:"한국에서 시작한 종목! 15점 3세트(2선승) · 14:14부터 2점 차 · 상한 19점 · 마지막 세트 8점 코트 교대. 3바운드 3터치 도우미와 반칙 사유 버튼, 세트 첫 서브 A-B-A.",chips:["33 원칙 도우미","반칙 사유","빙고"]},
   {k:"nb",col:"var(--c-nb)",open:"netball",name:"넷볼",rule:"7포지션(GS·GA·WA·C·WD·GD·GK) · 4쿼터. 골은 GS·GA만, 센터 패스는 골마다 자동 교대. 슈팅 성공률, 쿼터마다 포지션 돌리기, 빙고 모드.",chips:["포지션 지정","센터 패스 교대","슈팅 성공률"]},
   {k:"ff",col:"var(--c-ff)",open:"flag",name:"플래그 풋볼",rule:"터치다운 6점 · 추가 득점 1/2점 · 세이프티 2점. 4번의 다운 안에 하프라인을 넘고 다시 4번 안에 터치다운! 다운 표시와 공격권이 자동으로 넘어가요.",chips:["다운 표시","추가 득점","빙고"]},
   {k:"bc",col:"var(--c-bc)",open:"boccia",name:"보치아",rule:"빨강·파랑 공을 하얀 표적구에 가깝게! 표적구 차례, 다음에 던질 편(표적구에서 먼 편), 남은 공을 알려 주고 엔드별 점수와 승부 엔드까지 처리해요.",chips:["다음 투구 안내","엔드 점수","빙고"]},
@@ -53,7 +58,7 @@ const TOOLS=[
   {k:"pp",col:"var(--c-pp)",open:"paps",name:"PAPS 측정",rule:"왕복오래달리기 신호음을 틀고 끝난 학생 이름만 누르면 횟수가 기록돼요. 9개 종목 기록, BMI 계산, 등급 자동 표시, 엑셀(CSV) 내보내기.",chips:["왕복오래달리기 신호음","반별 기록","CSV"]},
   {k:"br",col:"var(--c-br)",open:"bracket",name:"대진표",rule:"팀 이름만 넣으면 무작위로 편성해요. 리그전 · 토너먼트 · 패자부활전 · 크로스 토너먼트. 점수를 넣으면 다음 경기와 순위가 자동으로 정해져요.",chips:["4가지 방식","순위 자동","부전승 처리"]}
 ];
-const ALIAS={bbrot:["bb5",{tab:"rot"}],bb5:["bb5",{tab:"game"}]};
+const ALIAS={bbrot:["bb5",{tab:"rot"}],bb5:["bb5",{tab:"game"}],stickfh:["stick",{mode:"fh"}],stickfb:["stick",{mode:"fb"}]};
 let cur=null,curId=null;
 
 function renderHome(){
@@ -77,6 +82,8 @@ function close(){
 }
 /* 종목마다 맨 위에 거는 문구 (교사가 바꿀 수 있음) */
 const MOTTO={
+  stick:["스틱은 허리 아래로, 마음은 높이","작은 공 하나에 모두의 패스를"],
+  jokgu:["네 명이 세 번의 터치로","한국에서 시작한 공, 함께 넘기는 마음"],
   bb3:["작은 코트, 큰 팀워크","네 명 모두가 주인공이 되는 경기"],
   bb5:["혼자 빛나기보다 함께 빛나자","패스는 친구에게 건네는 믿음"],
   volley:["네가 받으면 내가 올린다","공을 떨어뜨리지 않는 마음이 팀을 만든다"],
@@ -136,12 +143,13 @@ function open(id,fromHash){
   try{cur=m.init({root:st.firstElementChild,store:storeRec},opts)||{};}catch(err){console.error(err);cur={};K.toast("점수판을 여는 중 문제가 생겼습니다. 새로고침 후 다시 시도해 주세요","bad",4000);}
   try{K.tipMount(st.firstElementChild,id,m.color);}catch(e){}
   $("recBtn").hidden=!(cur&&cur.record);
+  $("venueBtn").hidden=!K.venueOf(id);
   K.save("pe-last",id);
   if(!fromHash){try{if(location.hash!=="#"+id)location.hash=id;}catch(e){}}
   window.scrollTo(0,0);
 }
 /* ----- 기록 보관 ----- */
-const SPORTCOL={plan:"var(--c-pl)",handball:"var(--c-hb)",hockey:"var(--c-ih)",boccia:"var(--c-bc)",futsal:"var(--c-fs)",netball:"var(--c-nb)",flag:"var(--c-ff)",quiz:"var(--c-qz)",bracket:"var(--c-br)",bb3:"var(--c-bb)",bb5:"var(--c-bb)",bbrot:"var(--c-bb)",volley:"var(--c-vb)",tt:"var(--c-tt)",bd:"var(--c-bd)",pb:"var(--c-pb)",soccer:"var(--c-sc)",dodge:"var(--c-dg)",kin:"var(--c-kb)",base:"var(--c-bs)",ult:"var(--c-ut)",run:"var(--c-rn)",tchouk:"var(--c-tb)"};
+const SPORTCOL={stick:"var(--c-st)",jokgu:"var(--c-jg)",plan:"var(--c-pl)",handball:"var(--c-hb)",hockey:"var(--c-ih)",boccia:"var(--c-bc)",futsal:"var(--c-fs)",netball:"var(--c-nb)",flag:"var(--c-ff)",quiz:"var(--c-qz)",bracket:"var(--c-br)",bb3:"var(--c-bb)",bb5:"var(--c-bb)",bbrot:"var(--c-bb)",volley:"var(--c-vb)",tt:"var(--c-tt)",bd:"var(--c-bd)",pb:"var(--c-pb)",soccer:"var(--c-sc)",dodge:"var(--c-dg)",kin:"var(--c-kb)",base:"var(--c-bs)",ult:"var(--c-ut)",run:"var(--c-rn)",tchouk:"var(--c-tb)"};
 async function storeRec(rec,silent){
   if(!rec)return;
   const old=K.rec.get(rec.id);if(old&&old.memo)rec.memo=old.memo;
@@ -232,7 +240,7 @@ $("recCopy").onclick=()=>{
 
 function home(){
   close();
-  $("recBtn").hidden=true;
+  $("recBtn").hidden=true;$("venueBtn").hidden=true;closeVenue();
   $("stage").innerHTML="";$("stage").hidden=true;$("home").hidden=false;$("homeBtn").hidden=true;
   document.documentElement.style.setProperty("--accent","var(--amber)");
   K.setBrand("태성쌤의 체육수업 점수판","종목을 고르면 그 종목 점수판이 열립니다");
@@ -377,6 +385,18 @@ try{const m=localStorage.getItem("pe-bk-msg");if(m){localStorage.removeItem("pe-
 K.rec.init();
 const start=location.hash.slice(1);
 if(start&&(MODS[start]||ALIAS[start]))open(start,true);else home();
+/* 경기장·준비물: 점수판을 가리지 않게 필요할 때만 버튼으로 연다 */
+function closeVenue(){const o=document.getElementById("venueOv");if(o)o.remove();}
+function openVenue(){
+  const v=K.venueOf(curId);if(!v)return;closeVenue();
+  const o=document.createElement("div");o.id="venueOv";o.className="modal vn-ov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.setAttribute("aria-label",v.t+" 경기장·준비물");
+  o.innerHTML='<div class="card vn-card"><div class="vn-head"><div><small>경기장·준비물</small><h3>'+v.t+'</h3></div><button type="button" class="small" id="vnClose">닫기</button></div>'+K.venueHtml(v)+'</div>';
+  document.body.appendChild(o);
+  o.addEventListener("click",e=>{if(e.target===o||e.target.id==="vnClose")closeVenue();});
+  $("vnClose").focus();
+}
+$("venueBtn").onclick=openVenue;
+document.addEventListener("keydown",e=>{if(!document.getElementById("venueOv"))return;if(e.key==="Escape")closeVenue();if(e.key!=="Tab")e.stopPropagation();},true);
 /* 선수 명단 열 제목 맞추기: 각 줄이 따로 그리드라 마지막 버튼 칸(auto) 너비가 제목 줄과 달라 열이 밀린다.
    제목 줄 마지막 칸 너비를 바로 아래 줄의 버튼 칸 너비에 맞춘다(버튼이 같은 줄에 있을 때만). */
 (()=>{

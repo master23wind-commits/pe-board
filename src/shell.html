@@ -8,7 +8,7 @@
   --fg:#eef2f8; --muted:#8a99b3;
   --red:#ff5a3c; --blue:#38aefc; --t3:#ffcf3a; --t4:#4ade80; --t5:#b98cff;
   --amber:#ffb627; --alert:#ff3b5c; --ok:#4ade80; --bomb:#ffd23a; --hot:#ff4438;
-  --c-bb:#ff8a3d; --c-vb:#ffd23a; --c-tt:#ff5a7a; --c-bd:#7fe0ff; --c-pb:#b7f04a; --c-sc:#4ade80; --c-dg:#c78bff; --c-kb:#ff6fae; --c-bs:#ff9f5a; --c-ut:#5eead4; --c-rn:#f97362; --c-tb:#a3e635;--c-qz:#f0abfc;--c-bc:#f87171;--c-fs:#22d3ee;--c-nb:#fb7185;--c-ff:#facc15;--c-hb:#818cf8;--c-ih:#7dd3fc;--c-pl:#f4c38b;--c-tm:#fbbf24;--c-pp:#34d399;--c-br:#60a5fa; --grass:#16382a; --dirt:#4d3726;
+  --c-bb:#ff8a3d; --c-vb:#ffd23a; --c-tt:#ff5a7a; --c-bd:#7fe0ff; --c-pb:#b7f04a; --c-sc:#4ade80; --c-dg:#c78bff; --c-kb:#ff6fae; --c-bs:#ff9f5a; --c-ut:#5eead4; --c-rn:#f97362; --c-tb:#a3e635;--c-qz:#f0abfc;--c-bc:#f87171;--c-fs:#22d3ee;--c-nb:#fb7185;--c-ff:#facc15;--c-hb:#818cf8;--c-ih:#7dd3fc;--c-st:#2dd4bf;--c-jg:#e07a5f;--c-pl:#f4c38b;--c-tm:#fbbf24;--c-pp:#34d399;--c-br:#60a5fa; --grass:#16382a; --dirt:#4d3726;
   --f-num:"Teko","Oswald",ui-monospace,monospace;
   --f-disp:"Black Han Sans","Noto Sans KR",sans-serif;
   --f-body:"Noto Sans KR",system-ui,sans-serif;
@@ -1099,6 +1099,51 @@ body.view .fixn{cursor:default;text-decoration:none;background:none}
 .fixrow .fixm{background:color-mix(in srgb,var(--alert) 22%,transparent);border-color:var(--alert)}
 .fixv{font-family:var(--f-num);font-size:2.2rem;min-width:2.2ch;text-align:center;font-variant-numeric:tabular-nums}
 .fixh{font-size:.75rem;color:var(--muted)}
+
+/* 경기장·준비물 */
+.vnbtn{border-color:color-mix(in srgb,var(--accent) 60%,var(--line));color:var(--accent)}
+.view .vnbtn{display:none}
+.vn-ov{z-index:40;align-items:flex-start;overflow:auto}
+.modal .vn-card{max-width:720px;text-align:left;gap:12px;margin:auto 0}
+.vn-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:sticky;top:-26px;background:var(--panel);padding:4px 0 8px;z-index:1}
+.vn-head small{color:var(--muted);font-size:.8rem}.vn-head h3{margin:2px 0 0;font-size:1.5rem;color:var(--accent)}
+.vn-sec{border-top:1px solid var(--line);padding-top:10px}
+.vn-sec h4{margin:0 0 8px;font-size:1rem}
+.vn-sec dl{margin:0;display:grid;gap:6px}
+.vn-sec dl>div{display:grid;grid-template-columns:minmax(6.5rem,11rem) minmax(0,1fr);gap:10px;align-items:baseline}
+.vn-sec dt{color:var(--muted);font-size:.88rem;font-weight:600}
+.vn-sec dd{margin:0;line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.vn-n{margin:8px 0 0;font-size:.85rem;color:var(--muted);line-height:1.5}
+.vn-foot{margin:6px 0 0;font-size:.8rem;color:var(--muted);line-height:1.5}
+.vn-svg{display:block;width:100%;max-width:420px;margin:0 auto 10px}
+@media (max-width:520px){.vn-sec dl>div{grid-template-columns:1fr;gap:2px}.vn-card{padding:18px 16px}}
+/* 필드하키 · 플로어볼 */
+.sk-isfh .sk-fb,.sk-isfb .sk-fh{display:none!important}
+.prow.sk{grid-template-columns:minmax(0,1fr) 2.4rem 2.4rem 9rem}
+.prow.sk .btns{grid-column:1/-1;justify-content:flex-end}
+.prow.sk .fixcards .fixc{font-family:var(--f-body);font-size:.85rem;line-height:1.4;font-weight:700}
+.prow.sk .btns button{min-width:34px;padding:.2em .4em}
+.prow.sk.out .pn{opacity:.55;text-decoration:line-through}
+.prow.sk .pn em.hb-sb{background:var(--amber);color:#1c1200;font-variant-numeric:tabular-nums}
+.prow.sk .pn em.hb-sb[hidden]{display:none}
+.gcard{display:inline-block;width:11px;height:15px;border-radius:2px;margin:0 1px;vertical-align:-2px;background:#22c55e}
+.bgr{color:#4ade80;border-color:#22c55e!important}
+[data-ps].on,[data-pcn].on{background:var(--amber);color:#1c1200;border-color:var(--amber)}
+/* 족구 */
+.jg-two{display:none}.jg-twoon .jg-two{display:inline-flex}
+.prow.jg{grid-template-columns:minmax(0,1fr) 2.6rem auto}
+.jg-sets{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-family:var(--f-num)}
+.jg-sets span{border:1px solid var(--line);border-radius:8px;padding:1px 8px;font-size:.9rem}
+.jg-sets b{color:var(--muted);font-weight:400;margin-right:4px}
+.jg-33{border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;align-items:center;width:100%;max-width:22rem}
+.jg-33.bad{border-color:var(--alert);background:color-mix(in srgb,var(--alert) 12%,transparent)}
+.jg-33 .lbl{font-size:.75rem;color:var(--muted)}
+.jg-row{display:grid;grid-template-columns:3.5em auto auto;gap:8px;align-items:center}
+.jg-dots{display:flex;gap:5px}
+.jg-dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--muted)}
+.jg-dots i.on{background:var(--accent);border-color:var(--accent)}
+.jg-dots i.x{background:var(--alert);border-color:var(--alert)}
+.view .jg-33{display:none}
 /* 배드민턴 한마디 · 단체전 */
 .bdtip{--tipc:var(--c-bd);margin-top:6px;max-width:30rem;width:100%;border:1px solid color-mix(in srgb,var(--tipc) 55%,var(--line));background:color-mix(in srgb,var(--tipc) 9%,transparent);border-radius:12px;padding:8px 12px;text-align:center;display:flex;flex-direction:column;gap:3px;align-items:center}
 .bdtip[hidden]{display:none}
@@ -1220,6 +1265,7 @@ body.view .fixn{cursor:default;text-decoration:none;background:none}
       <div class="brand"><span id="brandName">태성쌤의 체육수업 점수판</span><small id="brandSub"></small></div>
     </div>
     <div class="acts">
+      <button class="vnbtn" id="venueBtn" type="button" hidden>경기장·준비물</button>
       <button class="op recbtn" id="recBtn" type="button" hidden>기록 저장</button>
       <button class="op fbbtn" id="fbBtn" type="button">의견 보내기</button>
       <button class="op" id="sndBtn" type="button">소리 켜기</button>

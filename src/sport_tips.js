@@ -519,7 +519,97 @@ K.BC_TIPS=[
 ["v","누구나 함께, 공 하나에 담는 집중"],
 ];
 
-K.SPORT_TIPS={BB3_TIPS:K.BB3_TIPS,BB5_TIPS:K.BB5_TIPS,PB_TIPS:K.PB_TIPS,SC_TIPS:K.SC_TIPS,FS_TIPS:K.FS_TIPS,DG_TIPS:K.DG_TIPS,KB_TIPS:K.KB_TIPS,BS_TIPS:K.BS_TIPS,UT_TIPS:K.UT_TIPS,RN_TIPS:K.RN_TIPS,TB_TIPS:K.TB_TIPS,NB_TIPS:K.NB_TIPS,HB_TIPS:K.HB_TIPS,IH_TIPS:K.IH_TIPS,FF_TIPS:K.FF_TIPS,BC_TIPS:K.BC_TIPS};
+/* ---------- 필드하키 ---------- */
+K.FH_TIPS=[
+["t","그립 — 왼손은 스틱 맨 위, 오른손은 그 아래 · 납작한 면이 공을 향하게"],
+["t","드리블 — 공은 몸 오른쪽 앞 · 스틱을 공에 붙인 채 짧게 밀기 · 고개는 들기"],
+["t","푸시 패스 — 스틱을 공에 대고 밀어내기 · 휘두르지 않아 정확하고 안전해요"],
+["t","스톱 — 스틱 납작한 면을 비스듬히 바닥에 대고 공의 힘을 빼며 받기"],
+["t","리버스 스틱 — 스틱을 돌려 납작한 면을 왼쪽으로 · 왼쪽으로 온 공을 처리"],
+["t","태클 — 스틱을 낮게 공 앞에 · 몸이나 상대 스틱을 치지 말고 공만"],
+["s","공간 패스 — 친구 발이 아니라 친구가 뛰어갈 빈 곳으로"],
+["s","서클 안으로 — 서클 밖에서 친 공은 골이 안 되니 서클 안까지 들어가 마무리"],
+["s","페널티 코너 — 밀어 주는 사람(인서터)·멈추는 사람·치는 사람 역할을 미리 정하기"],
+["s","수비는 골대 쪽에 서서 상대를 바깥(사이드라인)으로 몰기"],
+["r","골은 공격 선수가 슈팅 서클 안에서 친 공이 골라인을 넘어야 인정돼요"],
+["r","스틱은 납작한 면(과 모서리)으로만 공을 칠 수 있어요. 둥근 뒷면은 반칙"],
+["r","발로 공을 막거나 차면 반칙(골키퍼 제외)"],
+["r","그린 카드는 2분, 옐로 카드는 최소 5분 동안 나가 있고, 레드 카드는 그 경기에서 퇴장이에요"],
+["r","페널티 코너 — 수비가 서클 안에서 반칙하면, 골대에서 10m 이상 떨어진 백라인 위에서 공을 밀어 넣으며 시작"],
+["r","페널티 스트로크 — 확실한 득점 기회를 반칙으로 막으면 6.4m 지점에서 골키퍼와 1대1"],
+["r","정식 경기는 15분씩 4쿼터, 하프타임 10분"],
+["r","교체는 경기 중 언제든, 몇 번이든 할 수 있어요(골키퍼 교체 등은 예외 규정)"],
+["r","경기장은 91.4m × 55m, 골대는 너비 3.66m · 높이 2.14m"],
+["h","잉글랜드에서 1886년 하키협회가 규칙을 정리하며 오늘날 필드하키가 자리 잡았어요"],
+["h","국제하키연맹(FIH)은 1924년 프랑스 파리에서 세워졌어요"],
+["h","남자 필드하키는 1908년 런던 올림픽부터, 여자는 1980년 모스크바 올림픽부터 올림픽 종목이에요"],
+["h","인도는 올림픽 남자 필드하키에서 금메달을 8번 땄어요"],
+["h","한국 여자 하키는 1988 서울·1996 애틀랜타 올림픽에서, 남자 하키는 2000 시드니 올림픽에서 은메달을 땄어요"],
+["c","선수들은 정강이 보호대와 마우스피스를 써요. 골키퍼는 머리부터 발끝까지 보호구"],
+["v","스틱은 공을 다루는 도구 — 친구를 향하지 않게"],
+["v","카드로 나간 2분, 팀은 한 명 적게 뛰어요. 반칙은 팀 모두의 몫"],
+["v","패스 하나로 열한 명이 하나가 된다"],
+];
+/* ---------- 플로어볼 ---------- */
+K.FB_TIPS=[
+["t","그립 — 위쪽 손은 스틱 끝, 아래쪽 손은 그보다 아래 · 블레이드는 바닥에 붙이기"],
+["t","드리블 — 블레이드 앞·뒤면으로 번갈아 톡톡 · 공은 몸 앞에"],
+["t","리스트 샷 — 공을 블레이드에 붙인 채 끌고 와서 손목으로 밀어 쏘기"],
+["t","패스 받기 — 블레이드를 살짝 뒤로 빼며 공의 힘을 줄이기"],
+["t","슬랩 샷 — 스틱을 조금 들어 공 바로 뒤 바닥을 치며 때리기 (스틱은 허리 아래까지만)"],
+["t","골키퍼 — 무릎 꿇고 몸을 크게 · 손바닥과 몸으로 막기 (골키퍼는 스틱이 없어요)"],
+["s","보드 활용 — 벽(보드)에 튕겨 친구에게 주는 패스"],
+["s","파워플레이 — 상대가 한 명 적을 때 공을 빠르게 돌려 빈 선수 만들기"],
+["s","라인 교체 — 플로어볼은 빠르니 1~2분마다 한 줄씩 교체해 힘을 아끼기"],
+["s","수비는 스틱을 바닥에 대고 패스 길 막기"],
+["r","스틱은 허리 높이 위로 들면 안 되고, 공은 무릎 아래에서만 쳐야 해요"],
+["r","몸싸움, 상대 스틱 치기·들기·잡기는 반칙"],
+["r","머리로 공을 다루면 반칙이에요(헤딩 금지)"],
+["r","2분 페널티 중에 상대가 골을 넣으면 그 페널티는 바로 끝나요. 5분 페널티는 끝까지"],
+["r","10분 개인 페널티는 그 선수만 나가고 다른 선수가 들어와 팀 인원은 그대로예요"],
+["r","정식 경기는 20분씩 3피리어드, 피리어드 사이 10분 휴식"],
+["r","팀마다 경기 중 한 번, 30초 타임아웃을 부를 수 있어요"],
+["r","링크는 40m × 20m, 높이 50cm 보드로 둘러싸고, 골대는 160cm × 115cm"],
+["r","공은 지름 72mm · 23g, 구멍이 26개 있어요"],
+["h","플로어볼은 1970년대 스웨덴에서 발전했어요"],
+["h","국제플로어볼연맹(IFF)은 1986년에 세워졌어요"],
+["c","스웨덴·노르웨이에서는 '인네반디', 핀란드에서는 '살리반디'라고 불러요"],
+["c","장비가 가볍고 공이 말랑해 학교 체육관에서 하기 좋은 하키예요"],
+["v","스틱은 허리 아래로 — 친구 얼굴을 지키는 약속"],
+["v","몸싸움이 없는 경기, 빠르기와 패스로 겨룬다"],
+["v","교체되어 나온 친구가 다음 줄의 힘"],
+];
+/* ---------- 족구 ---------- */
+K.JG_TIPS=[
+["t","인사이드 리시브 — 발 안쪽 넓은 면으로 · 공의 힘을 빼듯 살짝 받아 올리기"],
+["t","토스(띄우기) — 공을 공격수 앞에 높고 부드럽게 · 무릎을 굽혀 발목을 고정"],
+["t","안축 공격 — 디딤발을 공 옆에 · 발 안쪽으로 공 윗부분을 눌러 차기"],
+["t","발등 공격(강타) — 높이 뛴 공의 꼭대기를 발등으로 내리꽂기 · 몸은 공보다 위로"],
+["t","헤딩 — 턱 위 머리는 쓸 수 있어요 · 이마로 받아 친구에게"],
+["t","서브 — 손에서 공을 떨어뜨려 바운드 없이 바로 차기 · 엔드라인을 밟지 않기"],
+["s","첫 리시브는 높게 — 시간을 벌어야 토스와 공격이 이어져요"],
+["s","3번의 터치를 다 써서 리시브 → 토스 → 공격으로"],
+["s","상대 수비가 비어 있는 곳, 특히 네트 앞과 코너를 노리기"],
+["s","네 명이 역할 나누기 — 공격수, 토스하는 세터, 받는 수비 두 명"],
+["r","33 원칙 — 한 팀은 3번까지 터치하고 3번까지 바닥에 튀길 수 있어요"],
+["r","같은 선수가 연속으로 두 번 공을 차면 실점"],
+["r","쓸 수 있는 부위는 무릎 아래 다리와 턱 위 머리. 몸통·팔·허벅지에 맞으면 실점"],
+["r","네트(안테나 안쪽)에 몸이 닿거나, 몸이 네트를 넘어 상대 쪽으로 가면 실점"],
+["r","세트는 15점, 14:14부터는 2점 차가 나야 하고 19점이 상한이에요"],
+["r","3세트 중 2세트를 먼저 이기면 승리, 마지막 세트는 8점에서 코트를 바꿔요"],
+["r","서브는 바운드 없이 차야 하고, 서브 구역(엔드라인 뒤 3m) 안에서 해요"],
+["r","네트 높이는 성인 남자 105cm, 여자부·초등부 90cm"],
+["r","코트는 15m × 6.5m, 12세 이하는 13m × 5.5m"],
+["h","족구는 1960년대 대한민국 공군에서 시작해 군대와 직장, 학교로 퍼졌어요"],
+["h","1990년대에 대한족구협회가 만들어지며 전국 대회가 열리기 시작했어요"],
+["c","족구는 한국에서 시작한 구기 종목이에요. 영어로도 'Jokgu'라고 불러요"],
+["c","비슷한 공 차기 네트 경기로 동남아시아의 세팍타크로가 있어요"],
+["v","네 명이 세 번의 터치로 — 혼자서는 넘길 수 없는 공"],
+["v","실수한 친구에게 '괜찮아, 다음 공!'"],
+["v","좋은 공격에는 상대 팀도 박수"],
+];
+
+K.SPORT_TIPS={BB3_TIPS:K.BB3_TIPS,BB5_TIPS:K.BB5_TIPS,PB_TIPS:K.PB_TIPS,SC_TIPS:K.SC_TIPS,FS_TIPS:K.FS_TIPS,DG_TIPS:K.DG_TIPS,KB_TIPS:K.KB_TIPS,BS_TIPS:K.BS_TIPS,UT_TIPS:K.UT_TIPS,RN_TIPS:K.RN_TIPS,TB_TIPS:K.TB_TIPS,NB_TIPS:K.NB_TIPS,HB_TIPS:K.HB_TIPS,IH_TIPS:K.IH_TIPS,FF_TIPS:K.FF_TIPS,BC_TIPS:K.BC_TIPS,FH_TIPS:K.FH_TIPS,FB_TIPS:K.FB_TIPS,JG_TIPS:K.JG_TIPS};
 
 /* ---------- 득점이 나면 자동으로 보여 주는 연결 (배구·탁구·배드민턴·피클볼은 자기 자리에 따로) ---------- */
 K.TIPMAP={
@@ -528,7 +618,9 @@ K.TIPMAP={
   kin:["KB_TIPS",["kin"]],base:["BS_TIPS",["baseball"]],ult:["UT_TIPS",["disc"]],
   run:["RN_TIPS",["run","quiz"],5000],tchouk:["TB_TIPS",["tchouk"]],netball:["NB_TIPS",["netball"]],
   handball:["HB_TIPS",["handball"]],hockey:["IH_TIPS",["hockey"]],flag:["FF_TIPS",["football","quiz"]],
-  boccia:["BC_TIPS",["boccia"]]
+  boccia:["BC_TIPS",["boccia"]],
+  stick:[()=>{const x=K.load("pe-stick");return x&&x.cfg&&x.cfg.mode==="fb"?"FB_TIPS":"FH_TIPS";},["goal"]],
+  jokgu:["JG_TIPS",["spike"]]
 };
 K.tipsOn=()=>K.load("pe-tips")!==false;
 (()=>{
@@ -544,17 +636,21 @@ K.tipsOn=()=>K.load("pe-tips")!==false;
     if(a){if(a.nextElementSibling!==w)a.after(w);}else if(!w.isConnected)root.appendChild(w);
     return w.firstElementChild;
   }
+  const bankName=()=>typeof ent[0]==="function"?ent[0]():ent[0];
+  const bank=()=>K[bankName()];
+  const qkey=()=>typeof ent[0]==="function"?key+"-"+bankName():key;
   K.tipMount=(r,id,col)=>{
-    root=r;ent=K.TIPMAP[id]||null;key=ent?(id==="bbrot"?"bb5":id):"";color=col||"var(--accent)";last=0;
+    const al={bbrot:"bb5",stickfh:"stick",stickfb:"stick"}[id]||id;
+    root=r;ent=K.TIPMAP[al]||null;key=ent?al:"";color=col||"var(--accent)";last=0;
     if(!ent)return;
-    if(K.tipsOn())K.tipShow(box(),key,K[ent[0]]);
+    if(K.tipsOn())K.tipShow(box(),qkey(),bank());
   };
   K.tipAuto=kind=>{
     if(!ent||!root||!root.isConnected||!ent[1].includes(kind))return;
     const b=box();if(!b)return;
     if(!K.tipsOn()){b.hidden=true;return;}
     const now=Date.now();if(now-last<(ent[2]||1200))return;last=now;
-    K.tipShow(b,key,K[ent[0]]);
+    K.tipShow(b,qkey(),bank());
   };
-  K.tipRefresh=()=>{if(!ent||!root||!root.isConnected)return;const b=box();if(!b)return;if(K.tipsOn())K.tipShow(b,key,K[ent[0]]);else b.hidden=true;};
+  K.tipRefresh=()=>{if(!ent||!root||!root.isConnected)return;const b=box();if(!b)return;if(K.tipsOn())K.tipShow(b,qkey(),bank());else b.hidden=true;};
 })();
