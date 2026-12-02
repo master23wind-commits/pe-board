@@ -53,13 +53,15 @@ html:`
         <label>피리어드 시간 <input id="tcMin" type="number" min="1" max="30">분</label>
         <label>목표 점수 <input id="tcTo" type="number" min="0" max="99"> (0 = 시간으로만)</label>
       </div>
-      <div class="cfgrow"><span>선수 이름 고르기:</span><label><input id="tcPickP" type="checkbox"> 득점</label><label><input id="tcPickC" type="checkbox"> 수비 캐치</label><label><input id="tcPickV" type="checkbox"> 3-3-3·공 떨어짐</label></div>
+      <div class="cfgrow"><span>선수 이름 고르기:</span><label><input id="tcPickP" type="checkbox"> 득점</label><label><input id="tcPickC" type="checkbox"> 수비 캐치</label><label><input id="tcPickV" type="checkbox"> 3-3-3·공 떨어짐</label><label><input id="tcPickL" type="checkbox"> 실점</label></div>
+      <div class="cfgrow"><label><input id="tcMvp" type="checkbox"> MVP 점수 칸 보이기 = (득점 − 실점) + (수비 캐치 − 3-3-3·공 떨어짐)</label></div>
       <div class="names">
         <div><div class="nh"><span id="tnl0">홍팀 명단</span></div><textarea id="tros0" aria-label="홍팀 명단"></textarea></div>
         <div><div class="nh"><span id="tnl1">청팀 명단</span></div><textarea id="tros1" aria-label="청팀 명단"></textarea></div>
       </div>
       <div class="keys">공격 팀이 프레임에 공을 던져 튕겨 나온 공이 코트 안(D존 밖)에 떨어지면 공격 팀이 1점을 얻습니다. 수비 팀이 땅에 닿기 전에 잡으면 '수비 캐치'로 공격권만 넘어가요.<br>
         슛이 프레임을 빗나가거나, D존 안·코트 밖에 떨어지거나, 튕긴 공이 슈터에게 맞으면 상대 팀이 1점을 얻습니다. 점수가 나면 실점한 팀이 공격을 시작합니다.<br>
+        <b>실점</b>을 켜면 상대가 득점했을 때 막지 못한 선수를, 반칙으로 상대에게 점수를 줬을 때 반칙한 선수를 고를 수 있어요(점수는 먼저 올라가고, '건너뛰기'도 돼요). 선수 명단 '실점' 칸에 쌓이고 MVP 점수에 들어가요.<br>
         3패스·3걸음·3초를 넘기거나 패스 실수로 공이 바닥에 떨어지면 공격권만 넘어갑니다(점수 없음). 이런 반칙은 모두 '3-3-3 · 공 떨어짐' 버튼으로 기록하세요.<br>
         같은 프레임에는 (두 팀 슛을 합쳐) 연속 3번까지만 슛할 수 있고, 4번째는 반대쪽 프레임으로 던져야 합니다. 슛한 프레임을 눌러 두면 수비 캐치로 이어진 슛을 세어 줍니다. 점수가 나거나, 반칙이 나오거나, 공격권이 넘어가는 반칙(3-3-3 · 공 떨어짐)으로 경기가 끊기면 0부터 다시 셉니다.<br>
         <kbd>Space</kbd> 시계 시작/정지 · <kbd>Z</kbd> 되돌리기</div>
@@ -72,16 +74,17 @@ const $=K.$,R=ctx.root,KEY="pe-tchouk",esc=K.esc;
 const TCOL=["var(--red)","var(--blue)"];
 const FAULTS=["프레임 빗나감","D존에 떨어짐","코트 밖에 떨어짐","튕긴 공이 슈터에게 맞음","D존을 밟고 슛","D존에서 수비가 잡음"];
 const z=n=>Array(n).fill(0);
-function mkTeam(name,roster){return{name,roster:roster.slice(0,15),score:0,pts:z(15),cat:z(15),vi:z(15),catches:0,fouls:0,vio:0};}
+function mkTeam(name,roster){return{name,roster:roster.slice(0,15),score:0,pts:z(15),cat:z(15),vi:z(15),lo:z(15),catches:0,fouls:0,vio:0};}
 function fresh(cfg,keep){
-  cfg=cfg||{per:3,min:10,to:0,pickP:true,pickC:true,pickV:false};
+  cfg=cfg||{per:3,min:10,to:0,pickP:true,pickC:true,pickV:false,pickL:false,mvp:false};
   const k=keep||[{name:"홍팀",roster:K.EX10[0]},{name:"청팀",roster:K.EX10[1]}];
   return{cfg,teams:k.map(x=>mkTeam(x.name,x.roster)),period:1,clock:cfg.min*60000,running:false,perEnd:false,over:null,frame:0,fcount:[0,0],start:0,ft:0,hist:[],log:[]};
 }
 let S=K.load(KEY);if(!S||!S.teams)S=fresh();S.running=false;
 // 예전 설정(하나의 체크)을 득점·캐치·반칙 세 가지로 나눔
 if(S.cfg.pickP===undefined){const o=S.cfg.pick!==false;S.cfg.pickP=o;S.cfg.pickC=o;S.cfg.pickV=false;delete S.cfg.pick;}
-S.teams.forEach(T=>{if(!T.vi)T.vi=z(15);});
+S.teams.forEach(T=>{if(!T.vi)T.vi=z(15);if(!T.lo)T.lo=z(15);});
+const mvp=(x,i)=>x.pts[i]-x.lo[i]+x.cat[i]-x.vi[i];
 let undoStack=[],lastSave=0,pick=null;
 const save=()=>K.save(KEY,S);
 K.fixKit(R,{get:()=>S,snap:()=>snap(),after:()=>{save();draw();}});
@@ -103,7 +106,8 @@ function point(t,who,how){
   S.start=1-t;
   if(how==="shot"&&who>=0)BG.hit(t,who);
   S.log.unshift({k:"p",t,who:who>=0?nm(t,who):null,how,sc:[S.teams[0].score,S.teams[1].score],per:S.period});if(S.log.length>120)S.log.pop();
-  pick=null;save();draw();K.bump($("tsc"+t));K.fx.play("tchouk",$("tsc"+t));K.snd.swish();
+  pick=S.cfg.pickL&&!(S.cfg.to>0&&T.score>=S.cfg.to)?{k:"l",t:1-t,how}:null;
+  save();draw();K.bump($("tsc"+t));K.fx.play("tchouk",$("tsc"+t));K.snd.swish();
   K.toast(T.name+" +1"+(how&&how!=="shot"?" · 상대 "+how:"")+(who>=0?" · "+nm(t,who):""),"bingo",2000);
   if(S.cfg.to>0&&T.score>=S.cfg.to)finish(t,S.cfg.to+"점 선착");
 }
@@ -122,6 +126,13 @@ function violation(t,who){
   S.log.unshift({k:"v",t,who:who>=0?nm(t,who):null,per:S.period});if(S.log.length>120)S.log.pop();
   pick=null;save();draw();K.snd.stop();K.toast(T.name+" 3-3-3·공 떨어짐"+(who>=0?" · "+nm(t,who):"")+" · "+S.teams[1-t].name+" 공격 · 프레임 횟수 0부터","",2000);
 }
+function lost(t,who){
+  // 실점: 상대 득점 때 막지 못한 선수, 반칙 실점이면 반칙한 선수. 점수는 이미 올라가 있음
+  pick=null;if(who<0){draw();return;}
+  snap();S.teams[t].lo[who]++;
+  const l=S.log.find(x=>x.k==="p");if(l)l.lost=nm(t,who);
+  save();draw();K.toast(S.teams[t].name+" 실점 · "+nm(t,who),"",1500);
+}
 function fault(t,reason){
   // t = 반칙한 팀, 상대 팀이 1점
   if(S.over)return;
@@ -135,6 +146,8 @@ function finish(w,reason){
     if(mp>0)st+="<div>"+esc(x.name)+" 최다 득점: <b>"+esc(x.roster.filter((r,i)=>x.pts[i]===mp).join(", "))+"</b> ("+mp+")</div>";
     if(mc>0)st+="<div>"+esc(x.name)+" 수비 캐치왕: <b>"+esc(x.roster.filter((r,i)=>x.cat[i]===mc).join(", "))+"</b> ("+mc+")</div>";
     st+="<div style=\"color:var(--muted)\">"+esc(x.name)+" 수비 캐치 "+x.catches+" · 반칙 실점 "+x.fouls+"</div>";});
+  {let best=null,who=[];T.forEach(x=>x.roster.forEach((r,i)=>{const v=mvp(x,i);if(best===null||v>best){best=v;who=[r+"("+x.name+")"];}else if(v===best)who.push(r+"("+x.name+")");}));
+   if(best!==null&&(S.cfg.mvp||S.cfg.pickL))st+="<div>MVP 점수 1위: <b>"+esc(who.join(", "))+"</b> ("+best+"점)</div>";}
   K.modal({sub:reason,title:w<0?"무승부":T[w].name+" 승리",color:w<0?"var(--fg)":TCOL[w],score:T[0].score+" : "+T[1].score,stats:st,buttons:[{label:"되돌리기",fn:undo},{label:"닫기"}]});
   ctx.store(makeRec());
 }
@@ -154,15 +167,15 @@ function makeRec(){
   return{id:S.mid,sport:"tchouk",sportName:"츄크볼",at:Date.now(),done:!!S.over,
     teams:T.map(x=>({name:x.name,score:x.score})),winner:S.over?(S.over.w<0?"무승부":T[S.over.w].name):null,
     summary:T[0].score+" : "+T[1].score,details:d,
-    players:T.flatMap(x=>x.roster.map((n,i)=>({team:x.name,name:n,pts:x.pts[i],note:"수비 캐치 "+x.cat[i]+(x.vi[i]?" · 3-3-3·공 떨어짐 "+x.vi[i]:"")})))};
+    players:T.flatMap(x=>x.roster.map((n,i)=>({team:x.name,name:n,pts:x.pts[i],note:"수비 캐치 "+x.cat[i]+(x.vi[i]?" · 3-3-3·공 떨어짐 "+x.vi[i]:"")+(x.lo[i]?" · 실점 "+x.lo[i]:"")+" · MVP "+mvp(x,i)})))};
 }
 
 function drawPick(){
   const el=$("tpick");
   if(!pick){el.hidden=true;return;}
   el.hidden=false;const T=S.teams[pick.t];el.style.setProperty("--tc",TCOL[pick.t]);
-  const PL={p:["득점","슛한 사람"],c:["수비 캐치","잡은 사람"],v:["3-3-3·공 떨어짐","반칙한 사람"]}[pick.k];
-  el.innerHTML="<div class=\"gph\"><b>"+esc(T.name)+" "+PL[0]+"</b> · "+PL[1]+"을 고르세요</div><div class=\"btnrow\">"+T.roster.map((n,i)=>"<button type=\"button\" class=\"gchip\" data-tw=\""+i+"\">"+esc(n)+"</button>").join("")+"<button type=\"button\" class=\"small\" data-tw=\"-1\">이름 없이</button><button type=\"button\" class=\"small\" data-tw=\"x\">취소</button></div>";
+  const PL={p:["득점","슛한 사람"],c:["수비 캐치","잡은 사람"],v:["3-3-3·공 떨어짐","반칙한 사람"],l:["실점",pick.how&&pick.how!=="shot"?"반칙한 사람("+pick.how+")":"막지 못한 사람"]}[pick.k];
+  el.innerHTML="<div class=\"gph\"><b>"+esc(T.name)+" "+PL[0]+"</b> · "+PL[1]+"을 고르세요"+(pick.k==="l"?" <span class=\"x\">(점수는 이미 올라갔어요)</span>":"")+"</div><div class=\"btnrow\">"+T.roster.map((n,i)=>"<button type=\"button\" class=\"gchip\" data-tw=\""+i+"\">"+esc(n)+"</button>").join("")+(pick.k==="l"?"<button type=\"button\" class=\"small\" data-tw=\"-1\">건너뛰기</button>":"<button type=\"button\" class=\"small\" data-tw=\"-1\">이름 없이</button><button type=\"button\" class=\"small\" data-tw=\"x\">취소</button>")+"</div>";
 }
 function drawClock(){
   $("tper").textContent=S.cfg.per>1?S.period+"피리어드":"경기";
@@ -179,8 +192,8 @@ function draw(){
     $("tsc"+t).textContent=x.score;$("tca"+t).textContent=x.catches;$("tfo"+t).textContent=x.fouls;$("tvi"+t).textContent=x.vio;
     $("tst"+t).classList.toggle("no",S.start!==t||!!S.over);
     $("trh"+t).textContent=x.name+" 선수";$("tnl"+t).textContent=x.name+" 명단 ("+n+"명)";
-    let h="<div class=\"prow tq head\"><span>이름 (누르면 득점 +1)</span><span style=\"text-align:center\">득점</span><span style=\"text-align:center\">캐치</span><span style=\"text-align:center\">반칙</span><span class=\"btns op\" aria-hidden=\"true\" style=\"visibility:hidden\"><button type=\"button\" tabindex=\"-1\">+1</button><button type=\"button\" tabindex=\"-1\">캐치</button></span></div>";
-    for(let i=0;i<n;i++)h+="<div class=\"prow tq\"><button type=\"button\" class=\"pn tqn\" data-tq=\""+t+":"+i+"\" aria-label=\""+esc(x.roster[i])+" 득점 +1\">"+esc(x.roster[i])+"</button>"+K.fixN(x.pts[i],"teams."+t+".pts."+i+"|teams."+t+".score",x.roster[i]+" · 득점(팀 점수도 함께)")+K.fixN(x.cat[i],"teams."+t+".cat."+i,x.roster[i]+" · 수비 캐치")+K.fixN(x.vi[i],"teams."+t+".vi."+i+"|teams."+t+".vio",x.roster[i]+" · 3-3-3·공 떨어짐(팀 숫자도 함께)")+"<span class=\"btns op\"><button type=\"button\" class=\"tqp\" data-tq=\""+t+":"+i+"\" aria-label=\""+esc(x.roster[i])+" 득점\">+1</button><button type=\"button\" data-tqc=\""+t+":"+i+"\" aria-label=\""+esc(x.roster[i])+" 수비 캐치\">캐치</button></span></div>";
+    let h="<div class=\"prow tq"+(C.mvp?" mv":"")+" head\"><span>이름 (누르면 득점 +1)</span><span style=\"text-align:center\">득점</span><span style=\"text-align:center\">캐치</span><span style=\"text-align:center\">3-3-3</span><span style=\"text-align:center\">실점</span>"+(C.mvp?"<span style=\"text-align:center\">MVP</span>":"")+"<span class=\"btns op\" aria-hidden=\"true\" style=\"visibility:hidden\"><button type=\"button\" tabindex=\"-1\">+1</button><button type=\"button\" tabindex=\"-1\">캐치</button></span></div>";
+    for(let i=0;i<n;i++)h+="<div class=\"prow tq"+(C.mvp?" mv":"")+"\"><button type=\"button\" class=\"pn tqn\" data-tq=\""+t+":"+i+"\" aria-label=\""+esc(x.roster[i])+" 득점 +1\">"+esc(x.roster[i])+"</button>"+K.fixN(x.pts[i],"teams."+t+".pts."+i+"|teams."+t+".score",x.roster[i]+" · 득점(팀 점수도 함께)")+K.fixN(x.cat[i],"teams."+t+".cat."+i,x.roster[i]+" · 수비 캐치")+K.fixN(x.vi[i],"teams."+t+".vi."+i+"|teams."+t+".vio",x.roster[i]+" · 3-3-3·공 떨어짐(팀 숫자도 함께)")+K.fixN(x.lo[i],"teams."+t+".lo."+i,x.roster[i]+" · 실점")+(C.mvp?"<b class=\"tq-mvp"+(mvp(x,i)<0?" neg":"")+"\">"+mvp(x,i)+"</b>":"")+"<span class=\"btns op\"><button type=\"button\" class=\"tqp\" data-tq=\""+t+":"+i+"\" aria-label=\""+esc(x.roster[i])+" 득점\">+1</button><button type=\"button\" data-tqc=\""+t+":"+i+"\" aria-label=\""+esc(x.roster[i])+" 수비 캐치\">캐치</button></span></div>";
     $("tr"+t).innerHTML=h;
     K.setVal("tros"+t,x.roster.join("\n"));
   });
@@ -195,10 +208,10 @@ function draw(){
     const tn="<b style=\"color:"+TCOL[l.t]+"\">"+esc(T[l.t].name)+"</b>";
     if(l.k==="c")return "<li><span class=\"p\" style=\"--c:"+TCOL[l.t]+"\">캐치</span><span>"+tn+" 수비 캐치"+(l.who?" · "+esc(l.who):"")+" <span class=\"x\">· "+l.per+"P</span></span></li>";
     if(l.k==="v")return "<li><span class=\"p\" style=\"--c:"+TCOL[l.t]+"\">3-3-3</span><span>"+tn+" 3-3-3·공 떨어짐"+(l.who?" · "+esc(l.who):"")+" · 공격권 넘김 <span class=\"x\">· "+l.per+"P</span></span></li>";
-    return "<li><span class=\"p\" style=\"--c:"+TCOL[l.t]+"\">"+l.sc.join(":")+"</span><span>"+tn+" +1"+(l.who?" · "+esc(l.who):"")+(l.how&&l.how!=="shot"&&l.how!=="manual"?" <span class=\"x\">(상대 "+esc(l.how)+")</span>":"")+" <span class=\"x\">· "+l.per+"P</span></span></li>";
+    return "<li><span class=\"p\" style=\"--c:"+TCOL[l.t]+"\">"+l.sc.join(":")+"</span><span>"+tn+" +1"+(l.who?" · "+esc(l.who):"")+(l.how&&l.how!=="shot"&&l.how!=="manual"?" <span class=\"x\">(상대 "+esc(l.how)+")</span>":"")+(l.lost?" <span class=\"x\">· 실점 "+esc(l.lost)+"</span>":"")+" <span class=\"x\">· "+l.per+"P</span></span></li>";
   }).join(""):"<li class=\"empty\">아직 기록이 없습니다. 득점, 수비 캐치, 반칙 버튼으로 기록하세요.</li>";
   $("tUndo").disabled=!undoStack.length;
-  $("tcPer").value=String(C.per);K.setVal("tcMin",C.min);K.setVal("tcTo",C.to);$("tcPickP").checked=C.pickP;$("tcPickC").checked=C.pickC;$("tcPickV").checked=C.pickV;
+  $("tcPer").value=String(C.per);K.setVal("tcMin",C.min);K.setVal("tcTo",C.to);$("tcPickP").checked=C.pickP;$("tcPickC").checked=C.pickC;$("tcPickV").checked=C.pickV;$("tcPickL").checked=!!C.pickL;$("tcMvp").checked=!!C.mvp;
   drawPick();drawClock();BG.draw();
 }
 function start(){if(S.over||S.perEnd||S.clock<=0)return;S.running=true;K.wake(true);drawClock();K.snd.whistle(1);}
@@ -213,7 +226,7 @@ R.addEventListener("click",e=>{
   let b;
   if(b=e.target.closest("[data-tpt]")){const t=+b.dataset.tpt;if(S.over)return;if(S.cfg.pickP){pick={k:"p",t};drawPick();$("tpick").scrollIntoView({block:"nearest",behavior:"smooth"});}else point(t,-1,"shot");return;}
   if(b=e.target.closest("[data-tcatch]")){const t=+b.dataset.tcatch;if(S.over)return;if(S.cfg.pickC){pick={k:"c",t};drawPick();$("tpick").scrollIntoView({block:"nearest",behavior:"smooth"});}else caught(t,-1);return;}
-  if(b=e.target.closest("[data-tw]")){const v=b.dataset.tw;if(v==="x"){pick=null;drawPick();return;}const p=pick;if(!p)return;if(p.k==="p")point(p.t,+v,"shot");else if(p.k==="v")violation(p.t,+v);else caught(p.t,+v);return;}
+  if(b=e.target.closest("[data-tw]")){const v=b.dataset.tw;if(v==="x"){pick=null;drawPick();return;}const p=pick;if(!p)return;if(p.k==="p")point(p.t,+v,"shot");else if(p.k==="v")violation(p.t,+v);else if(p.k==="l")lost(p.t,+v);else caught(p.t,+v);return;}
   if(b=e.target.closest("[data-tq]")){if(R.classList.contains("view")||document.body.classList.contains("view"))return;const[t,i]=b.dataset.tq.split(":").map(Number);if(S.over)return;point(t,i,"shot");return;}
   if(b=e.target.closest("[data-tqc]")){const[t,i]=b.dataset.tqc.split(":").map(Number);if(S.over)return;caught(t,i);return;}
   if(b=e.target.closest("[data-tvio]")){const t=+b.dataset.tvio;if(S.over)return;if(S.cfg.pickV){pick={k:"v",t};drawPick();$("tpick").scrollIntoView({block:"nearest",behavior:"smooth"});}else violation(t,-1);return;}
@@ -226,7 +239,7 @@ R.addEventListener("input",e=>{const el=e.target;if(el.id==="tname0"||el.id==="t
 R.addEventListener("change",e=>{
   const el=e.target;
   if(el.id==="tros0"||el.id==="tros1"){const t=+el.id.slice(-1),list=K.parseList(el.value,15);if(!list.length){draw();return;}snap();S.teams[t].roster=list;save();draw();return;}
-  if(["tcPer","tcMin","tcTo","tcPickP","tcPickC","tcPickV"].includes(el.id)){const C=S.cfg,om=C.min;C.per=+$("tcPer").value||3;C.min=Math.max(1,Math.min(30,+$("tcMin").value||10));C.to=Math.max(0,Math.min(99,+$("tcTo").value||0));C.pickP=$("tcPickP").checked;C.pickC=$("tcPickC").checked;C.pickV=$("tcPickV").checked;if(pick&&!{p:C.pickP,c:C.pickC,v:C.pickV}[pick.k])pick=null;
+  if(["tcPer","tcMin","tcTo","tcPickP","tcPickC","tcPickV","tcPickL","tcMvp"].includes(el.id)){const C=S.cfg,om=C.min;C.per=+$("tcPer").value||3;C.min=Math.max(1,Math.min(30,+$("tcMin").value||10));C.to=Math.max(0,Math.min(99,+$("tcTo").value||0));C.pickP=$("tcPickP").checked;C.pickC=$("tcPickC").checked;C.pickV=$("tcPickV").checked;C.pickL=$("tcPickL").checked;C.mvp=$("tcMvp").checked;if(pick&&!{p:C.pickP,c:C.pickC,v:C.pickV,l:C.pickL}[pick.k])pick=null;
     if(!S.running&&om!==C.min&&S.clock===om*60000)S.clock=C.min*60000;save();draw();}
 });
 draw();
