@@ -1,0 +1,91 @@
+전술판	Tactics board
+전술판 도구	Tactics board tools
+경기장 고르기	Choose a court
+점수판 옆에 두기	Dock beside scoreboard
+점수판 옆에 붙이기 / 크게 보기	Dock beside the scoreboard / full view
+크게 보기	Full view
+✋ 옮기기	✋ Move
+➜ 달리기	➜ Run
+⇢ 패스	⇢ Pass
+〰 드리블	〰 Dribble
+✎ 펜	✎ Pen
+⌫ 선 지우기	⌫ Erase line
++ 홍	+ Red
++ 청	+ Blue
++ 3팀	+ Team 3
++ 분홍	+ Pink
++ 회색	+ Gray
++ 검정	+ Black
++ 공	+ Ball
++ 콘	+ Cone
+↶ 되돌리기	↶ Undo
+선 모두 지우기	Clear lines
+처음 배치	Reset positions
+한 번 더 누르면 처음 배치	Tap again to reset
+글자	Label
+이 말 빼기	Remove this piece
+말을 끌어 옮기고, 달리기·패스·드리블은 말에서 시작해 그리면 그 선수의 선이 돼요	Drag pieces to move them. Start a run, pass or dribble on a piece and it becomes that player's line
+장면	Scene
++ 장면 (화살표대로 이동)	+ Scene (move along arrows)
+화살표 끝으로 선수·공이 옮겨진 새 장면을 만들어요	Makes a new scene with players and ball moved to the arrow ends
+▶ 재생	▶ Play
+■ 멈춤	■ Stop
+이 장면 지우기	Delete this scene
+작전 보관함	Saved plays
+작전 이름 (예: 2-3 지역 수비 깨기)	Play name (e.g. Beat the 2-3 zone)
+지금 작전 저장	Save this play
+새 작전	New play
+한 번 더 누르면 새 작전	Tap again for a new play
+불러오기	Load
+지우기	Delete
+한 번 더	Tap again
+저장한 작전이 없어요. 이름을 쓰고 '지금 작전 저장'을 눌러 보세요.	No saved plays yet. Type a name and tap 'Save this play'.
+화살표 끝으로 옮긴 새 장면을 만들었어요	New scene made — pieces moved to the arrow ends
+새 장면을 만들었어요 · 말에서 시작한 화살표가 있으면 그 끝으로 옮겨져요	New scene made · arrows that start on a piece move it to the arrow end
+같은 이름의 작전을 덮어썼어요	Replaced the play with the same name
+작전을 저장했어요	Play saved
+작전을 불러왔어요	Play loaded
+이 장면의 선을 지웠어요 · 되돌리기 가능	Cleared this scene's lines · you can undo
+장면을 지웠어요 · 되돌리기 가능	Scene deleted · you can undo
+장면이 2개 이상이어야 재생돼요 · 화살표를 그리고 '+ 장면'을 눌러 보세요	Play needs 2+ scenes · draw arrows and tap '+ Scene'
+되돌릴 것이 없어요	Nothing to undo
+공은 6개까지예요	Up to 6 balls
+농구 전체 코트	Basketball full court
+농구 반코트	Basketball half court
+3x3 코트	3x3 court
+배구 코트	Volleyball court
+족구 코트	Jokgu court
+배드민턴 코트	Badminton court
+피클볼 코트	Pickleball court
+탁구대	Table tennis table
+축구장	Soccer field
+풋살장	Futsal court
+핸드볼 코트	Handball court
+피구 코트	Dodgeball court
+킨볼 코트	Kin-Ball court
+티볼 경기장	Tee-ball field
+야구장	Baseball field
+얼티밋 경기장	Ultimate field
+육상 트랙	Running track
+츄크볼 코트	Tchoukball court
+넷볼 코트	Netball court
+아이스하키 링크	Ice hockey rink
+플래그 풋볼 경기장	Flag football field
+보치아 코트	Boccia court
+필드하키 경기장	Field hockey pitch
+플로어볼 경기장	Floorball rink
+빈 바닥	Blank floor
+네트	Net
+키친	Kitchen
+외야	Outfield
+엔드존	End zone
+결승선	Finish
+D존	D-zone
+하프라인	Halfway
+투구 구역	Throwing boxes
+V 라인	V-line
+1루	1B
+2루	2B
+3루	3B
+외	Out
+타	B

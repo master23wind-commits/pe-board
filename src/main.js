@@ -78,7 +78,7 @@ function renderHome(){
 }
 function close(){
   if(cur&&cur.destroy){try{cur.destroy();}catch(e){}}
-  cur=null;curId=null;K.wake(false);K.closeModal();K.fixClose();$("toast").hidden=true;
+  cur=null;curId=null;K.wake(false);K.closeModal();K.fixClose();K.tacClose();$("toast").hidden=true;
 }
 /* 종목마다 맨 위에 거는 문구 (교사가 바꿀 수 있음) */
 const MOTTO={
@@ -144,6 +144,7 @@ function open(id,fromHash){
   try{K.tipMount(st.firstElementChild,id,m.color);}catch(e){}
   $("recBtn").hidden=!(cur&&cur.record);
   $("venueBtn").hidden=!K.venueOf(id);
+  $("tacBtn").hidden=!K.tacOf(id);
   bookShow();
   K.save("pe-last",id);
   if(!fromHash){try{if(location.hash!=="#"+id)location.hash=id;}catch(e){}}
@@ -241,7 +242,7 @@ $("recCopy").onclick=()=>{
 
 function home(){
   close();
-  $("recBtn").hidden=true;$("venueBtn").hidden=true;closeVenue();bookShow();
+  $("recBtn").hidden=true;$("venueBtn").hidden=true;$("tacBtn").hidden=true;closeVenue();K.tacClose();bookShow();
   $("stage").innerHTML="";$("stage").hidden=true;$("home").hidden=false;$("homeBtn").hidden=true;
   document.documentElement.style.setProperty("--accent","var(--amber)");
   K.setBrand("태성쌤의 체육수업 점수판","종목을 고르면 그 종목 점수판이 열립니다");
@@ -406,6 +407,9 @@ function openVenue(){
   $("vnClose").focus();
 }
 $("venueBtn").onclick=openVenue;
+/* 전술판: 점수판은 그대로 두고 옆(넓은 화면)이나 위(좁은 화면)에 띄운다. 다시 누르면 닫힘 */
+$("tacBtn").onclick=()=>{if(K.tacIsOpen())K.tacClose();else K.tacOpen(curId);};
+document.addEventListener("keydown",e=>K.tacKey(e),true);
 document.addEventListener("keydown",e=>{if(!document.getElementById("venueOv"))return;if(e.key==="Escape")closeVenue();if(e.key!=="Tab")e.stopPropagation();},true);
 /* 선수 명단 열 제목 맞추기: 각 줄이 따로 그리드라 마지막 버튼 칸(auto) 너비가 제목 줄과 달라 열이 밀린다.
    제목 줄 마지막 칸 너비를 바로 아래 줄의 버튼 칸 너비에 맞춘다(버튼이 같은 줄에 있을 때만). */

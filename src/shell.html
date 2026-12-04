@@ -86,6 +86,41 @@ button.sport:hover{border-color:var(--sc)}
 .bookbar[hidden]{display:none}
 .bk-ico{width:30px;height:30px;flex:none;color:var(--amber);transform-origin:50% 90%;animation:bkwig 1.1s ease-in-out .8s 2}
 @keyframes bkwig{0%,100%{transform:rotate(0)}20%{transform:rotate(-10deg) translateY(-2px)}40%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}80%{transform:rotate(3deg)}}
+/* ---- 전술판 ---- */
+.tacbtn{border-color:#ffd23a;color:#ffd23a;font-weight:700}
+.tc-ov{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));border-left:2px solid var(--accent)}
+.tc-ov.dock{left:auto;width:44vw;z-index:9;box-shadow:-10px 0 30px rgba(0,0,0,.4)}
+body.tac-dock .app{margin:0!important}
+.tc-ov>*{flex-shrink:0}
+.tc-head,.tc-tools,.tc-scenes,.tc-selbar,.tc-saverow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tc-ttl{flex-shrink:0;display:flex;flex-direction:column;line-height:1.15}.tc-ttl small{color:#ffd23a;font-weight:700;font-size:.78rem}.tc-ttl b{font-size:1.05rem;color:var(--accent)}
+.tc-sp,.tc-gap{flex:1 1 0}.tc-gap{flex:0 0 6px}
+.tc-court{background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:.35em .5em;min-height:34px;font:inherit;font-size:.85rem}
+.tc-ov .small{min-height:34px;padding:.25em .55em;font-size:.8rem}
+.tc-m.on{background:#ffd23a;color:#1c1200;border-color:#ffd23a;font-weight:800}
+.tc-add{border-color:var(--tk);color:var(--tk);font-weight:700}
+.tc-selbar{min-height:36px;font-size:.82rem;color:var(--muted)}
+.tc-selbar .tc-dot{width:16px;height:16px;border-radius:50%;border:2px solid #fff}
+.tc-selbar input{width:5.5em;background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:.3em .4em;font:inherit}
+.tc-selbar:not(.on) .tc-dot,.tc-selbar:not(.on) label,.tc-selbar:not(.on) .tc-del,.tc-selbar.on .tc-tip{display:none}
+.tc-ov>.tc-stage{flex:1 1 auto;min-height:120px;}
+.tc-stage{display:flex;align-items:center;justify-content:center;border-radius:12px;overflow:hidden;background:#0d1320}
+.tc-svg{width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none}
+.tc-stage[data-mode="move"] .tc-tok{cursor:grab}.tc-stage:not([data-mode="move"]) .tc-svg{cursor:crosshair}.tc-stage[data-mode="erase"] .tc-ln{cursor:pointer}
+.tc-lbl{fill:rgba(255,255,255,.78);stroke:none;font-weight:700;font-family:sans-serif}
+.tc-tk{fill:#fff;font-weight:800;font-family:sans-serif;stroke:rgba(0,0,0,.55);stroke-width:2px;paint-order:stroke;vector-effect:non-scaling-stroke;pointer-events:none}
+.tc-hit{fill:none;stroke:transparent;stroke-width:18px;vector-effect:non-scaling-stroke}
+.tc-ln.fade{opacity:.45}.tc-ln.fade .tc-hit{display:none}
+.tc-stage[data-mode="erase"] .tc-ln:hover path:not(.tc-hit){opacity:.5}
+.tc-sl{font-size:.8rem;color:var(--muted)}
+.tc-chips{display:flex;gap:4px;flex-wrap:wrap}
+.tc-chip{min-width:34px}.tc-chip.on{background:var(--accent);color:#111;border-color:var(--accent);font-weight:800}
+.tc-boxp{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;max-height:34vh;overflow:auto}
+.tc-name{flex:1 1 12em;background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:.4em .5em;font:inherit;font-size:.88rem}
+.tc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.tc-list li{display:flex;align-items:center;gap:6px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:4px;font-size:.86rem}
+.tc-list li b{flex:1 1 auto}.tc-list li small{color:var(--muted)}.tc-empty{color:var(--muted)}
+@media (max-width:520px){.tc-ov{padding:6px}.tc-ov .small{font-size:.74rem;padding:.2em .45em;min-height:32px}.tc-tip{display:none}}
 @media (prefers-reduced-motion:reduce){.bk-ico{animation:none}}
 .bk-tag{font-style:normal;font-weight:800;font-size:.78rem;padding:.15em .6em;border-radius:999px;background:var(--amber);color:#1c1200;align-self:center;white-space:nowrap}
 .bk-txt{display:flex;flex-wrap:wrap;column-gap:10px;row-gap:2px;align-items:baseline;min-width:0;flex:1}
@@ -1290,6 +1325,7 @@ body.view .fixn{cursor:default;text-decoration:none;background:none}
     </div>
     <div class="acts">
       <button class="vnbtn" id="venueBtn" type="button" hidden>경기장·준비물</button>
+      <button class="tacbtn" id="tacBtn" type="button" hidden>전술판</button>
       <button class="op recbtn" id="recBtn" type="button" hidden>기록 저장</button>
       <button class="op fbbtn" id="fbBtn" type="button">의견 보내기</button>
       <button class="op" id="sndBtn" type="button">소리 켜기</button>
