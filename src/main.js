@@ -144,6 +144,7 @@ function open(id,fromHash){
   try{K.tipMount(st.firstElementChild,id,m.color);}catch(e){}
   $("recBtn").hidden=!(cur&&cur.record);
   $("venueBtn").hidden=!K.venueOf(id);
+  bookShow();
   K.save("pe-last",id);
   if(!fromHash){try{if(location.hash!=="#"+id)location.hash=id;}catch(e){}}
   window.scrollTo(0,0);
@@ -240,7 +241,7 @@ $("recCopy").onclick=()=>{
 
 function home(){
   close();
-  $("recBtn").hidden=true;$("venueBtn").hidden=true;closeVenue();
+  $("recBtn").hidden=true;$("venueBtn").hidden=true;closeVenue();bookShow();
   $("stage").innerHTML="";$("stage").hidden=true;$("home").hidden=false;$("homeBtn").hidden=true;
   document.documentElement.style.setProperty("--accent","var(--amber)");
   K.setBrand("태성쌤의 체육수업 점수판","종목을 고르면 그 종목 점수판이 열립니다");
@@ -385,6 +386,15 @@ try{const m=localStorage.getItem("pe-bk-msg");if(m){localStorage.removeItem("pe-
 K.rec.init();
 const start=location.hash.slice(1);
 if(start&&(MODS[start]||ALIAS[start]))open(start,true);else home();
+/* 태성쌤 책 소개 띠: 첫 화면은 크게, 종목 화면은 한 줄로. 관람 모드·영어 모드에서는 숨김, ✕는 7일 동안 숨김 */
+function bookShow(){
+  const bar=$("bookBar");if(!bar)return;
+  const hideAt=+(K.load("pe-book-hide")||0);
+  bar.hidden=K.LANG==="en"||Date.now()-hideAt<7*864e5;
+  bar.classList.toggle("compact",!!curId);
+}
+$("bookX").onclick=()=>{K.save("pe-book-hide",Date.now());$("bookBar").hidden=true;K.toast("책 소개를 7일 동안 숨겼어요 · 첫 화면 아래에서 언제든 볼 수 있어요","",2600);};
+if(K.LANG==="en")$("bookCredit").hidden=true;
 /* 경기장·준비물: 점수판을 가리지 않게 필요할 때만 버튼으로 연다 */
 function closeVenue(){const o=document.getElementById("venueOv");if(o)o.remove();}
 function openVenue(){

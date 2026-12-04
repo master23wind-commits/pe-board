@@ -99,6 +99,22 @@ button.sport:hover{border-color:var(--sc)}
 .recempty{color:var(--muted);font-size:.88rem;line-height:1.7;padding:6px 0}
 @media (max-width:700px){.rec{grid-template-columns:1fr auto}.rec .mt,.rec details{grid-column:1 / -1}.rec .dt{grid-column:1}.rec .sp{grid-column:2;justify-self:end}.rec .rbt{grid-column:1 / -1}}
 .home-fx{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:.85rem;color:var(--muted)}
+.bookbar{display:flex;align-items:center;gap:12px;margin:4px 0 2px;padding:10px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--amber) 45%,var(--line));background:linear-gradient(90deg,color-mix(in srgb,var(--amber) 16%,var(--panel)),var(--panel) 70%)}
+.bookbar[hidden]{display:none}
+.bk-ico{width:30px;height:30px;flex:none;color:var(--amber)}
+.bk-txt{display:flex;flex-wrap:wrap;column-gap:10px;row-gap:2px;align-items:baseline;min-width:0;flex:1}
+.bk-txt b{font-size:1rem;color:var(--fg);white-space:nowrap}
+.bk-txt span{font-size:.88rem;color:var(--muted);word-break:keep-all}
+.bk-go{flex:none;text-decoration:none;font-weight:700;font-size:.9rem;padding:.5em .9em;border-radius:10px;background:var(--amber);color:#1c1200}
+.bk-go:hover{filter:brightness(1.08)}
+.bk-go:focus-visible,.bk-x:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.bk-x{flex:none;border:0;background:transparent;color:var(--muted);font-size:1rem;padding:.3em .4em;cursor:pointer}
+.bookbar.compact{padding:6px 12px;margin:2px 0 0}
+.bookbar.compact .bk-txt span{display:none}
+.bookbar.compact .bk-ico{width:22px;height:22px}
+.bookbar.compact .bk-go{padding:.35em .7em;font-size:.82rem}
+.view .bookbar{display:none!important}
+@media (max-width:560px){.bookbar{flex-wrap:wrap;gap:8px}.bk-txt{flex-basis:calc(100% - 70px)}.bk-go{margin-left:42px}.bookbar.compact .bk-go{margin-left:0}.bookbar.compact{flex-wrap:nowrap}.bookbar.compact .bk-txt b{white-space:normal;font-size:.88rem}}
 .home-credit{font-size:.8rem;color:var(--muted);text-align:center;padding:4px 0 10px}.home-credit a{color:var(--c-qz)}
 .home-foot{font-size:.8rem;color:var(--muted);line-height:1.7}
 
@@ -1296,6 +1312,12 @@ body.view .fixn{cursor:default;text-decoration:none;background:none}
       <button id="langBtn" type="button" translate="no" class="langbtn">English</button>
     </div>
   </header>
+  <aside class="bookbar" id="bookBar" hidden translate="no" aria-label="태성쌤 책 소개">
+    <svg class="bk-ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6.5c3.6-1.6 7.3-1.6 11 .8 3.7-2.4 7.4-2.4 11-.8v19c-3.6-1.6-7.3-1.6-11 .8-3.7-2.4-7.4-2.4-11-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M16 7.3v19" stroke="currentColor" stroke-width="2"/></svg>
+    <div class="bk-txt"><b>신간 『전력을 다해 실수하라』</b><span>이 점수판을 만든 체육교사 태성쌤의 철학과 수업 노하우가 한 권의 책이 되었어요</span></div>
+    <a class="bk-go" href="https://product.kyobobook.co.kr/detail/S000222096707" target="_blank" rel="noopener">교보문고에서 보기 →</a>
+    <button class="bk-x" id="bookX" type="button" aria-label="책 소개 7일 동안 숨기기" title="7일 동안 숨기기">✕</button>
+  </aside>
 
   <main class="home" id="home">
     <div class="home-head">
@@ -1338,7 +1360,7 @@ body.view .fixn{cursor:default;text-decoration:none;background:none}
     </section>
     <div class="home-foot">경기 전에 오른쪽 위 <b>소리 켜기</b>를 한 번 눌러 두세요. 관람 모드는 조작 버튼을 숨기고 숫자를 크게 키워 TV나 프로젝터에 띄우기 좋게 바꿉니다.</div>
     <div class="home-fx"><label class="sw" style="--sc:var(--amber)"><input type="checkbox" id="fxToggle"><span class="knob"></span>득점 효과 (종목마다 짧은 애니메이션)</label><label class="sw" style="--sc:#4ade80"><input type="checkbox" id="tipToggle"><span class="knob"></span>득점 한마디 (득점할 때마다 그 종목의 기술·전술·규칙·역사·문화)</label></div>
-    <div class="home-credit">만든 사람 · 체육교사 이태성 <a href="https://www.instagram.com/taesung23/" target="_blank" rel="noopener">@taesung23</a> · 수업에 자유롭게 쓰세요. 고칠 점과 아이디어는 위 <b>의견 보내기</b>로!</div>
+    <div class="home-credit">만든 사람 · 체육교사 이태성 <a href="https://www.instagram.com/taesung23/" target="_blank" rel="noopener">@taesung23</a> · 수업에 자유롭게 쓰세요. 고칠 점과 아이디어는 위 <b>의견 보내기</b>로!<span id="bookCredit" translate="no"><br>태성쌤의 책 <a href="https://product.kyobobook.co.kr/detail/S000222096707" target="_blank" rel="noopener">『전력을 다해 실수하라』</a> 교보문고에서 만나요</span></div>
   </main>
 
   <main id="stage" hidden></main>
@@ -11896,6 +11918,7 @@ function open(id,fromHash){
   try{K.tipMount(st.firstElementChild,id,m.color);}catch(e){}
   $("recBtn").hidden=!(cur&&cur.record);
   $("venueBtn").hidden=!K.venueOf(id);
+  bookShow();
   K.save("pe-last",id);
   if(!fromHash){try{if(location.hash!=="#"+id)location.hash=id;}catch(e){}}
   window.scrollTo(0,0);
@@ -11992,7 +12015,7 @@ $("recCopy").onclick=()=>{
 
 function home(){
   close();
-  $("recBtn").hidden=true;$("venueBtn").hidden=true;closeVenue();
+  $("recBtn").hidden=true;$("venueBtn").hidden=true;closeVenue();bookShow();
   $("stage").innerHTML="";$("stage").hidden=true;$("home").hidden=false;$("homeBtn").hidden=true;
   document.documentElement.style.setProperty("--accent","var(--amber)");
   K.setBrand("태성쌤의 체육수업 점수판","종목을 고르면 그 종목 점수판이 열립니다");
@@ -12137,6 +12160,15 @@ try{const m=localStorage.getItem("pe-bk-msg");if(m){localStorage.removeItem("pe-
 K.rec.init();
 const start=location.hash.slice(1);
 if(start&&(MODS[start]||ALIAS[start]))open(start,true);else home();
+/* 태성쌤 책 소개 띠: 첫 화면은 크게, 종목 화면은 한 줄로. 관람 모드·영어 모드에서는 숨김, ✕는 7일 동안 숨김 */
+function bookShow(){
+  const bar=$("bookBar");if(!bar)return;
+  const hideAt=+(K.load("pe-book-hide")||0);
+  bar.hidden=K.LANG==="en"||Date.now()-hideAt<7*864e5;
+  bar.classList.toggle("compact",!!curId);
+}
+$("bookX").onclick=()=>{K.save("pe-book-hide",Date.now());$("bookBar").hidden=true;K.toast("책 소개를 7일 동안 숨겼어요 · 첫 화면 아래에서 언제든 볼 수 있어요","",2600);};
+if(K.LANG==="en")$("bookCredit").hidden=true;
 /* 경기장·준비물: 점수판을 가리지 않게 필요할 때만 버튼으로 연다 */
 function closeVenue(){const o=document.getElementById("venueOv");if(o)o.remove();}
 function openVenue(){
